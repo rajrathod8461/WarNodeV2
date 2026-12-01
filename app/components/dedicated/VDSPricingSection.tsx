@@ -94,7 +94,7 @@ export default function VDSPricingSection() {
   const currentLocation = config.locations.find((l) => l.id === selectedLocation) || config.locations[0]
 
   return (
-    <div className="relative overflow-hidden bg-gray-50 px-4 py-16 sm:px-6 lg:px-8 dark:bg-[#0a0b0f] transition-colors duration-300 min-h-screen">
+    <div className="relative overflow-hidden bg-gray-50 px-4 pt-36 pb-16 sm:pt-40 sm:px-6 lg:px-8 dark:bg-[#0a0b0f] transition-colors duration-300 min-h-screen">
       {/* Background Banner matching sibling service pages */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
         <div
@@ -105,7 +105,7 @@ export default function VDSPricingSection() {
         <div className="absolute inset-0 bg-gradient-to-t from-gray-50 via-gray-50/80 to-gray-50/40 dark:from-[#0a0b0f] dark:via-[#0a0b0f]/55 dark:to-[#0a0b0f]/60" />
       </div>
 
-      <div className="relative z-10 mx-auto mt-20 sm:mt-16 max-w-7xl">
+      <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header Section matching WarNodes theme */}
         <div className="mb-8 text-left">
           <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
