@@ -406,7 +406,7 @@ export default function GameServerList() {
               Swipe &rarr;
             </span>
           </div>
-          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5 overflow-x-auto sm:overflow-visible pb-3 sm:pb-0 pt-1 sm:pt-0 -mx-4 px-4 sm:mx-0 sm:px-0 snap-x snap-mandatory no-scrollbar relative">
+          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5 overflow-x-auto overscroll-x-contain sm:overflow-visible pb-3 sm:pb-0 pt-1 sm:pt-0 -mx-4 px-4 sm:mx-0 sm:px-0 snap-x snap-mandatory no-scrollbar relative">
             {config.games.map((game: Game, index: number) => {
               const firstFeaturedGame = config.games.find((g: Game) => g.featured)
               const showChristmas = uiConfig.christmasTheme.enabled && game.id === firstFeaturedGame?.id
@@ -414,6 +414,8 @@ export default function GameServerList() {
               return (
                 <div key={game.id} className="relative shrink-0 snap-start w-[160px] sm:w-full">
                   <button
+                    type="button"
+                    aria-pressed={selectedGame === game.id}
                     onClick={() => handleGameSelection(game.id)}
                     style={
                       selectedGame === game.id

@@ -52,7 +52,7 @@ export default function OSSelectionSection() {
   const [selectedOS, setSelectedOS] = useState("ubuntu");
 
   return (
-    <div className="bg-gray-50 dark:bg-[#0a0b0f] relative py-12 px-4 sm:px-6 lg:px-8">
+    <section className="below-fold-section bg-gray-50 dark:bg-[#0a0b0f] relative py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col justify-end items-center text-center mb-12">
           <div className="inline-flex items-center gap-2 card-primary px-4 py-2 rounded-tl-2xl rounded-br-2xl mb-4">
@@ -76,7 +76,7 @@ export default function OSSelectionSection() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
         >
-          <div className="flex flex-wrap justify-center gap-8">
+          <div className="flex flex-wrap justify-center gap-8" role="group" aria-label="Operating systems">
             {OPERATING_SYSTEMS.map((os, index) => (
               <motion.div
                 key={os.id}
@@ -84,36 +84,41 @@ export default function OSSelectionSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
-                onClick={() => setSelectedOS(os.id)}
+              >
+                <button
+                  type="button"
+                  aria-pressed={selectedOS === os.id}
+                  onClick={() => setSelectedOS(os.id)}
                   className={`group cursor-pointer p-6 rounded-md border transition-all duration-300 ${
                     selectedOS === os.id
-                    ? "border-transparent hover:border-secondary hover:border-blue-300 dark:hover:border-blue-400 hover:hover-gradient"
-                    : "border-transparent hover:border-secondary hover:border-blue-300 dark:hover:border-blue-400 hover:hover-gradient"
+                      ? "border-secondary hover:border-blue-300 dark:hover:border-blue-400 hover:hover-gradient"
+                      : "border-transparent hover:border-secondary hover:border-blue-300 dark:hover:border-blue-400 hover:hover-gradient"
                   }`}
-              >
-                <div className="flex flex-col items-center text-center">
-                  <div className="relative w-20 h-20 flex items-center justify-center">
-                    {os.id === "custom" ? (
-                      <Download className="w-12 h-12 icon-primary" />
-                    ) : (
-                      <Image
-                        src={os.logo}
-                        alt={`${os.name} logo`}
-                        width={80}
-                        height={80}
-                        className="object-contain"
-                      />
-                    )}
+                >
+                  <div className="flex flex-col items-center text-center">
+                    <div className="relative w-20 h-20 flex items-center justify-center">
+                      {os.id === "custom" ? (
+                        <Download className="w-12 h-12 icon-primary" aria-hidden="true" />
+                      ) : (
+                        <Image
+                          src={os.logo}
+                          alt={`${os.name} logo`}
+                          width={80}
+                          height={80}
+                          className="object-contain"
+                        />
+                      )}
+                    </div>
+                    <h3 className="font-medium text-gray-900 dark:text-white text-sm mt-4">
+                      {os.name}
+                    </h3>
                   </div>
-                  <h3 className="font-medium text-gray-900 dark:text-white text-sm mt-4">
-                    {os.name}
-                  </h3>
-                </div>
+                </button>
               </motion.div>
             ))}
           </div>
         </motion.div>
       </div>
-    </div>
+    </section>
   );
 }

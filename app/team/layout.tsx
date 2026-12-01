@@ -7,7 +7,7 @@ export const metadata = buildPageMetadata(pageSeo.team)
 export default function TeamLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <PageSeoContent pageKey="team" />
+      <PageSeoContent pageKey="team" as="h2" />
       {children}
     </>
   )

@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ["image/webp", "image/avif"],
-    qualities: [75, 80, 85, 90, 100],
+    qualities: [75, 80, 85, 90, 95, 100],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 7,
@@ -47,10 +47,18 @@ const nextConfig: NextConfig = {
       source: "/:path*",
       headers: [
         { key: "X-DNS-Prefetch-Control", value: "on" },
-        { key: "X-XSS-Protection", value: "1; mode=block" },
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains; preload",
+        },
         { key: "X-Frame-Options", value: "SAMEORIGIN" },
         { key: "X-Content-Type-Options", value: "nosniff" },
-        { key: "Referrer-Policy", value: "origin-when-cross-origin" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+        {
+          key: "Content-Security-Policy",
+          value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
+        },
         {
           key: "Permissions-Policy",
           value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",

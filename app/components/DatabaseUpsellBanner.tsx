@@ -5,8 +5,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import {
   Database, Zap, RefreshCw, HardDrive,
-  Lock, Globe, LayoutDashboard, TrendingUp, ArrowRight, ChevronLeft, ChevronRight,
+  Lock, Globe, LayoutDashboard, TrendingUp, ArrowRight, ChevronLeft, ChevronRight, Pause, Play,
 } from 'lucide-react'
+import { usePrefersReducedMotion } from './premium/hooks/usePrefersReducedMotion'
 
 const DB_FEATURES = [
   {
@@ -78,14 +79,18 @@ const slideVariants = {
 }
 
 export default function DatabaseUpsellBanner() {
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const [isPaused, setIsPaused] = useState(false)
+  const effectivePaused = prefersReducedMotion || isPaused
   const [[page, dir], setPage] = useState([0, 1])
 
   useEffect(() => {
+    if (effectivePaused) return
     const timer = setInterval(() => {
       setPage(([p]) => [(p + 1) % TOTAL_SLIDES, 1])
     }, INTERVAL_MS)
     return () => clearInterval(timer)
-  }, [])
+  }, [effectivePaused])
 
   const paginate = (newDir: number) => {
     setPage(([p]) => [((p + newDir) + TOTAL_SLIDES) % TOTAL_SLIDES, newDir])
@@ -97,7 +102,7 @@ export default function DatabaseUpsellBanner() {
   )
 
   return (
-    <section className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gray-50 dark:bg-[#0a0b0f]">
+    <section className="below-fold-section relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gray-50 dark:bg-[#0a0b0f]">
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <div className="h-[400px] w-[800px] rounded-full bg-blue-500/10 blur-[120px]" />
       </div>
@@ -202,27 +207,46 @@ export default function DatabaseUpsellBanner() {
                 {Array.from({ length: TOTAL_SLIDES }).map((_, i) => (
                   <button
                     key={i}
+                    type="button"
+                    aria-label={`Show database features slide ${i + 1}`}
+                    aria-pressed={i === page}
                     onClick={() => setPage(([p]) => [i, i > p ? 1 : -1])}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                    className={`h-2 rounded-full transition-all duration-300 ${
                       i === page
                         ? 'w-6 button-primary'
-                        : 'w-1.5 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400'
+                        : 'w-2 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400'
                     }`}
                   />
                 ))}
               </div>
               <div className="flex items-center gap-2">
                 <button
+                  type="button"
+                  onClick={() => setIsPaused((prev) => !prev)}
+                  aria-label={effectivePaused ? 'Play database feature slides' : 'Pause database feature slides'}
+                  className="w-8 h-8 flex items-center justify-center rounded-tl-lg rounded-br-lg border border-secondary card-primary hover:hover-gradient hover:border-secondary transition-all"
+                >
+                  {effectivePaused ? (
+                    <Play className="w-3.5 h-3.5 icon-text-primary" aria-hidden="true" />
+                  ) : (
+                    <Pause className="w-3.5 h-3.5 icon-text-primary" aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  aria-label="Previous database features slide"
                   onClick={() => paginate(-1)}
                   className="w-8 h-8 flex items-center justify-center rounded-tl-lg rounded-br-lg border border-secondary card-primary hover:hover-gradient hover:border-secondary transition-all"
                 >
-                  <ChevronLeft className="w-4 h-4 icon-text-primary" />
+                  <ChevronLeft className="w-4 h-4 icon-text-primary" aria-hidden="true" />
                 </button>
                 <button
+                  type="button"
+                  aria-label="Next database features slide"
                   onClick={() => paginate(1)}
                   className="w-8 h-8 flex items-center justify-center rounded-tl-lg rounded-br-lg border border-secondary card-primary hover:hover-gradient hover:border-secondary transition-all"
                 >
-                  <ChevronRight className="w-4 h-4 icon-text-primary" />
+                  <ChevronRight className="w-4 h-4 icon-text-primary" aria-hidden="true" />
                 </button>
               </div>
             </div>

@@ -100,6 +100,15 @@ export default function ThemeSwitcher() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false)
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen])
+
   const handleColorChange = (colorName: string) => {
     setSelectedColor(colorName)
     applyThemeColor(colorName)
@@ -126,14 +135,16 @@ export default function ThemeSwitcher() {
   return (
     <>
       <motion.button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={`fixed ${getPositionClasses()} z-50 w-12 h-12 rounded-full shadow-lg transition-all duration-300 hover:scale-110`}
         style={{ backgroundColor: config.availableColors.find(c => c.name === selectedColor)?.value }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
+        aria-expanded={isOpen}
         aria-label="Change theme color"
       >
-        <Palette className="w-6 h-6 text-white mx-auto" />
+        <Palette className="w-6 h-6 text-white mx-auto" aria-hidden="true" />
       </motion.button>
 
       <AnimatePresence>
@@ -151,6 +162,9 @@ export default function ThemeSwitcher() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="theme-switcher-heading"
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
@@ -159,12 +173,14 @@ export default function ThemeSwitcher() {
             style={{ transform: 'translateY(-100px)' }}
           >
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Choose Theme</h3>
+              <h3 id="theme-switcher-heading" className="text-lg font-semibold text-gray-900 dark:text-white">Choose Theme</h3>
               <button
+                type="button"
+                aria-label="Close theme switcher"
                 onClick={() => setIsOpen(false)}
                 className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
               >
-                <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                <X className="w-5 h-5 text-gray-500 dark:text-gray-400" aria-hidden="true" />
               </button>
             </div>
 
@@ -172,6 +188,8 @@ export default function ThemeSwitcher() {
               {config.availableColors.map((color) => (
                 <motion.button
                   key={color.name}
+                  type="button"
+                  aria-pressed={selectedColor === color.name}
                   onClick={() => handleColorChange(color.name)}
                   className={`relative p-3 rounded-xl transition-all duration-300 hover:scale-105 ${selectedColor === color.name
                       ? 'ring-2 ring-offset-2 ring-gray-400 dark:ring-gray-600'

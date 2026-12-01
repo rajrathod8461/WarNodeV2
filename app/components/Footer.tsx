@@ -30,7 +30,7 @@ type FooterLink = {
 function renderBadge(text?: string, variant?: BadgeVariant) {
   if (variant === "pulse") {
     return (
-      <span className="relative flex h-2 w-2 shrink-0">
+      <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
       </span>
@@ -234,6 +234,7 @@ export default function Footer() {
                   width={200}
                   height={60}
                   className="h-10 w-auto object-contain"
+                  style={{ width: "auto" }}
                   unoptimized
                 />
                 <span className="orbitron-font text-xl font-bold text-gray-900 dark:text-white">
@@ -365,7 +366,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white/70 px-3.5 py-1 text-xs text-gray-600 shadow-xs backdrop-blur transition-all hover:border-emerald-500/40 hover:text-emerald-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400 dark:hover:border-emerald-500/40 dark:hover:text-emerald-400"
               >
-                <span className="relative flex h-2 w-2">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>

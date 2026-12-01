@@ -9,10 +9,12 @@ export default function DatabaseHostingPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#0a0b0f] transition-colors duration-300">
       <Navbar />
-      <DatabasePricingSection />
-      <DatabaseStack />
-      <FeaturesSection />
-      <LocationsSection />
+      <main id="main-content" tabIndex={-1}>
+        <DatabasePricingSection />
+        <DatabaseStack />
+        <FeaturesSection />
+        <LocationsSection />
+      </main>
       <Footer />
     </div>
   );

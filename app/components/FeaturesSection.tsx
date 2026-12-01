@@ -190,6 +190,7 @@ export default function FeaturesSection() {
               src="/world-map-2.png"
               alt="World map with server locations"
               fill
+              sizes="(max-width: 640px) 75vw, 50vw"
               className="object-contain object-right"
             />
           </motion.div>

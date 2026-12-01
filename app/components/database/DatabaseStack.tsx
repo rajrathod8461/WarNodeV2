@@ -1,8 +1,11 @@
 "use client"
 
+import { useState } from "react"
 import { motion } from "framer-motion"
+import { Pause, Play } from "lucide-react"
 import stackConfig from "../../config/sections/database-stack.json"
 import { useLanguage } from "../../contexts/LanguageContext"
+import { usePrefersReducedMotion } from "../premium/hooks/usePrefersReducedMotion"
 
 type StackTech = (typeof stackConfig.technologies)[number]
 
@@ -32,12 +35,21 @@ function TechPill({ tech }: { tech: StackTech }) {
   )
 }
 
-function TechMarquee({ items, reverse = false }: { items: StackTech[]; reverse?: boolean }) {
+function TechMarquee({
+  items,
+  reverse = false,
+  paused = false,
+}: {
+  items: StackTech[]
+  reverse?: boolean
+  paused?: boolean
+}) {
   const track = [...items, ...items, ...items, ...items]
 
   return (
     <div className="relative overflow-hidden">
       <div
+        style={{ animationPlayState: paused ? "paused" : "running" }}
         className={`flex w-max gap-4 ${reverse ? "animate-scroll-tech-seamless-reverse" : "animate-scroll-tech-seamless"} pause-hover will-change-transform py-1`}
       >
         {track.map((tech, index) => (
@@ -50,15 +62,18 @@ function TechMarquee({ items, reverse = false }: { items: StackTech[]; reverse?:
 
 export default function DatabaseStack() {
   const { t } = useLanguage()
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const [isPaused, setIsPaused] = useState(false)
+  const effectivePaused = prefersReducedMotion || isPaused
   const technologies = stackConfig.technologies
   const midpoint = Math.ceil(technologies.length / 2)
   const topRow = technologies.slice(0, midpoint)
   const bottomRow = technologies.slice(midpoint)
 
   return (
-    <section className="relative overflow-hidden bg-gray-50 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 dark:bg-[#0a0b0f] transition-colors duration-300">
+    <section className="below-fold-section relative overflow-hidden bg-gray-50 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 dark:bg-[#0a0b0f] transition-colors duration-300">
       {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div aria-hidden="true" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Section Header - Centered & Clean */}
@@ -85,8 +100,27 @@ export default function DatabaseStack() {
 
         {/* Marquee with CSS mask-image edge fade (no solid side overlays or borders) */}
         <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] space-y-4">
-          <TechMarquee items={topRow.length ? topRow : technologies} />
-          <TechMarquee items={bottomRow.length ? bottomRow : technologies} reverse />
+          <TechMarquee items={topRow.length ? topRow : technologies} paused={effectivePaused} />
+          <TechMarquee items={bottomRow.length ? bottomRow : technologies} reverse paused={effectivePaused} />
+        </div>
+        <div className="mt-4 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setIsPaused((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-secondary bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 transition-colors hover:border-blue-500/50 hover:text-gray-900 dark:hover:text-white"
+          >
+            {effectivePaused ? (
+              <>
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Play stack marquee</span>
+              </>
+            ) : (
+              <>
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Pause stack marquee</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
     </section>

@@ -161,8 +161,19 @@ const Navbar: React.FC = () => {
         setActiveDesktopDropdown(null);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveDesktopDropdown(null);
+        setShowPopup(false);
+        setIsMobileMenuOpen(false);
+      }
+    };
     document.addEventListener('click', handleDocumentClick);
-    return () => document.removeEventListener('click', handleDocumentClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('click', handleDocumentClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   useEffect(() => {
@@ -178,8 +189,8 @@ const Navbar: React.FC = () => {
     };
     handleResize();
 
-    window.addEventListener('scroll', handleScroll);
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -282,16 +293,17 @@ const Navbar: React.FC = () => {
                 {/* Background Banner with zoom on hover */}
                 <Image
                   src={game.banner}
-                  alt={game.name}
+                  alt=""
                   fill
                   sizes="260px"
                   className="object-cover transition-transform duration-500 group-hover/card:scale-105 opacity-30 dark:opacity-25"
                   quality={80}
                   loading="lazy"
+                  fetchPriority="low"
                 />
 
                 {/* Dark Gradient overlay so text is 100% crisp & readable */}
-                <div className="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/85 to-gray-950/60 dark:from-[#0c0d14]/95 dark:via-[#0c0d14]/85 dark:to-[#0c0d14]/65 transition-colors duration-300 group-hover/card:opacity-90" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/85 to-gray-950/60 dark:from-[#0c0d14]/95 dark:via-[#0c0d14]/85 dark:to-[#0c0d14]/65 transition-colors duration-300 group-hover/card:opacity-90" />
 
                 {/* Left side: Game Name & 2-line Description */}
                 <div className="relative z-10 min-w-0 flex-1 pr-2.5">
@@ -307,10 +319,12 @@ const Navbar: React.FC = () => {
                 <div className="relative z-10 w-11 h-11 shrink-0 rounded-lg overflow-hidden border border-white/15 bg-black/40 p-1 shadow-md flex items-center justify-center group-hover/card:border-blue-400/50 transition-colors">
                   <Image
                     src={game.icon || "/icons/cs2-icon.webp"}
-                    alt={game.name}
+                    alt=""
                     fill
                     className="object-contain p-0.5"
                     sizes="44px"
+                    loading="lazy"
+                    fetchPriority="low"
                   />
                 </div>
               </Link>
@@ -446,6 +460,7 @@ const Navbar: React.FC = () => {
         <div key={item.name} className="relative group desktop-dropdown-container">
           <Link
             href={item.href}
+            aria-expanded={activeDesktopDropdown === item.name}
             onClick={(e) => {
               const isTouchDevice = (typeof window !== 'undefined') && (('ontouchstart' in window) || (navigator.maxTouchPoints > 0));
               if (isTouchDevice) {
@@ -490,8 +505,11 @@ const Navbar: React.FC = () => {
                 <img
                   src={WUMPUS_HI}
                   alt=""
+                  width={72}
+                  height={72}
                   className="h-[72px] w-auto -scale-y-100 drop-shadow-[0_8px_20px_rgba(88,101,242,0.45)]"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -740,7 +758,13 @@ const Navbar: React.FC = () => {
   }, [pathname, closeMobileMenu, filteredGames, mobileDropdownStates, renderMobileSplitNavRow, getTranslatedNavName, t]);
 
   return (
-    <div style={{ overflowX: 'hidden', position: 'relative' }}>
+    <div style={{ overflowX: 'clip', position: 'relative' }}>
+      <a
+        href="#main-content"
+        className="skip-link fixed top-3 left-3 z-[100] rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      >
+        Skip to main content
+      </a>
 
       {showConfetti && (
         <div style={{
@@ -782,6 +806,9 @@ const Navbar: React.FC = () => {
               onClick={handleClosePopup}
             />
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="coupon-copied-title"
               className="relative bg-white/50 dark:bg-black/50 backdrop-blur-sm border border-secondary rounded-lg p-8 max-w-sm mx-4 text-center shadow-2xl"
               initial={{
                 opacity: 0,
@@ -821,6 +848,7 @@ const Navbar: React.FC = () => {
                 </div>
               </motion.div>
               <motion.h3
+                id="coupon-copied-title"
                 className="text-xl font-semibold text-gray-900 dark:text-white mb-2"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -837,6 +865,7 @@ const Navbar: React.FC = () => {
                 The coupon code has been copied to your clipboard.
               </motion.p>
               <motion.button
+                type="button"
                 onClick={handleClosePopup}
                 className="w-full button-primary text-icon-text-primary px-6 py-3 rounded-lg font-semibold hover:hover-gradient border border-transparent hover:border-secondary transition-all duration-300"
                 initial={{ opacity: 0, y: 10 }}
@@ -862,6 +891,7 @@ const Navbar: React.FC = () => {
         )}
       </AnimatePresence>
 
+      <header>
       {showBanner && config.banner.show && (
         <div
           className={`relative text-white text-sm py-3 px-4 transition-colors duration-300 ${!config.banner.useThemeColor ? config.banner.backgroundColor : ''
@@ -880,6 +910,7 @@ const Navbar: React.FC = () => {
                 </div>
                 <span className="text-xs sm:text-sm md:text-base text-white font-medium">{config.banner.text}</span>
                 <button
+                  type="button"
                   onClick={handleCopyCode}
                   className="bg-white/20 hover:bg-white/30 px-1.5 sm:px-2 md:px-3 py-1 rounded text-xs font-bold transition-colors cursor-pointer whitespace-nowrap flex-shrink-0 text-white border border-white/30 hover:border-white/50"
                 >
@@ -887,6 +918,7 @@ const Navbar: React.FC = () => {
                 </button>
               </div>
               <button
+                type="button"
                 className="text-white hover:text-white/90 transition-colors flex-shrink-0"
                 onClick={() => setShowBanner(false)}
                 aria-label="Close banner"
@@ -915,6 +947,7 @@ const Navbar: React.FC = () => {
                   src={navbarLogoSrc}
                   alt={`${heroSettings.navbar.brandName}${heroSettings.navbar.brandAccent}`}
                   className="h-8 sm:h-10 md:h-12 w-auto object-contain"
+                  style={{ width: "auto" }}
                   width={160}
                   height={48}
                   priority
@@ -980,12 +1013,14 @@ const Navbar: React.FC = () => {
                 <motion.div
                   animate={{ rotate: isMobileMenuOpen ? 90 : 0 }}
                   transition={{ duration: 0.2 }}
+                  aria-hidden="true"
                 >
                   <Menu className={`${isMobileMenuOpen ? 'hidden' : 'block'} h-6 w-6`} />
                 </motion.div>
                 <motion.div
                   animate={{ rotate: isMobileMenuOpen ? 0 : -90 }}
                   transition={{ duration: 0.2 }}
+                  aria-hidden="true"
                 >
                   <X className={`${isMobileMenuOpen ? 'block' : 'hidden'} h-6 w-6`} />
                 </motion.div>
@@ -1100,6 +1135,7 @@ const Navbar: React.FC = () => {
           )}
         </AnimatePresence>
       </nav>
+      </header>
     </div>
   );
 };

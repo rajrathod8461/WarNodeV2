@@ -45,8 +45,7 @@ export function Globe({
     className?: string
     config?: COBEOptions
 }) {
-    let phi = 0
-    let width = 0
+    const phiRef = useRef(0)
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const pointerInteracting = useRef<number | null>(null)
     const pointerInteractionMovement = useRef(0)
@@ -115,13 +114,43 @@ export function Globe({
     }, [])
 
     useEffect(() => {
-        const onResize = () => {
-            if (canvasRef.current) {
-                width = canvasRef.current.offsetWidth
+        const containerEl = canvasRef.current?.parentElement
+        let isVisible = true
+        let observer: IntersectionObserver | null = null
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+        let prefersReducedMotion = reducedMotionQuery.matches
+
+        const onMotionChange = (e: MediaQueryListEvent) => {
+            prefersReducedMotion = e.matches
+        }
+        reducedMotionQuery.addEventListener('change', onMotionChange)
+
+        const onContentVisibilityChange = (e: Event) => {
+            const evt = e as Event & { skipped?: boolean }
+            if (typeof evt.skipped === 'boolean') {
+                isVisible = !evt.skipped
             }
         }
 
-        window.addEventListener("resize", onResize)
+        if (containerEl) {
+            containerEl.addEventListener('contentvisibilityautostatechange', onContentVisibilityChange)
+            observer = new IntersectionObserver(
+                ([entry]) => {
+                    isVisible = entry.isIntersecting
+                },
+                { threshold: 0.01 }
+            )
+            observer.observe(containerEl)
+        }
+
+        let localWidth = 0
+        const onResize = () => {
+            if (canvasRef.current) {
+                localWidth = canvasRef.current.offsetWidth
+            }
+        }
+
+        window.addEventListener("resize", onResize, { passive: true })
         onResize()
 
         const root = document.documentElement
@@ -150,13 +179,15 @@ export function Globe({
 
         const globe = createGlobe(canvas, {
             ...themeConfig,
-            width: width * 2,
-            height: width * 2,
+            width: localWidth * 2,
+            height: localWidth * 2,
             onRender: (state) => {
-                if (!pointerInteracting.current) phi += 0.005
-                state.phi = phi + rs.get()
-                state.width = width * 2
-                state.height = width * 2
+                if (!pointerInteracting.current && isVisible && !prefersReducedMotion && document.visibilityState === 'visible') {
+                    phiRef.current += 0.005
+                }
+                state.phi = phiRef.current + rs.get()
+                state.width = localWidth * 2
+                state.height = localWidth * 2
             },
         })
 
@@ -167,6 +198,11 @@ export function Globe({
         }, 0)
         return () => {
             globe.destroy()
+            observer?.disconnect()
+            if (containerEl) {
+                containerEl.removeEventListener('contentvisibilityautostatechange', onContentVisibilityChange)
+            }
+            reducedMotionQuery.removeEventListener('change', onMotionChange)
             window.removeEventListener("resize", onResize)
         }
     }, [rs, config, isDark, themeColorUpdate])
@@ -179,6 +215,8 @@ export function Globe({
             )}
         >
             <canvas
+                role="img"
+                aria-label="Interactive 3D globe displaying WarNodes server locations"
                 className={cn(
                     "size-full opacity-0 transition-opacity duration-500 [contain:layout_paint_size]"
                 )}

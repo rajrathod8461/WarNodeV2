@@ -103,7 +103,7 @@ export default function TermsPage() {
     <div className="min-h-screen bg-gray-50 transition-colors duration-300 dark:bg-[#0a0b0f]">
       <Navbar />
 
-      <div className="relative overflow-hidden">
+      <main id="main-content" tabIndex={-1} className="relative overflow-hidden">
         {/* Background gradient overlay */}
         <div className="absolute inset-0 pointer-events-none">
           <div
@@ -155,9 +155,11 @@ export default function TermsPage() {
 
           {/* 3 Main Policy Navigation Tabs */}
           <div className="mb-8">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-1.5 rounded-2xl border-2 border-secondary bg-white/80 dark:bg-[#0c0e17] shadow-lg backdrop-blur-xl">
+            <div role="tablist" aria-label="Legal documents" className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-1.5 rounded-2xl border-2 border-secondary bg-white/80 dark:bg-[#0c0e17] shadow-lg backdrop-blur-xl">
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "tos"}
                 onClick={() => {
                   setActiveTab("tos")
                   window.location.hash = "tos"
@@ -168,7 +170,7 @@ export default function TermsPage() {
                     : "border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white/5"
                 }`}
               >
-                <FileText className="h-4 w-4 shrink-0" />
+                <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Terms of Service</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${activeTab === "tos" ? "bg-white/20 text-white" : "bg-white/10 text-gray-400"}`}>
                   26 Sec
@@ -177,6 +179,8 @@ export default function TermsPage() {
 
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "aup"}
                 onClick={() => {
                   setActiveTab("aup")
                   window.location.hash = "aup"
@@ -187,7 +191,7 @@ export default function TermsPage() {
                     : "border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white/5"
                 }`}
               >
-                <ShieldAlert className="h-4 w-4 shrink-0" />
+                <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Acceptable Use (AUP)</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${activeTab === "aup" ? "bg-white/20 text-white" : "bg-white/10 text-gray-400"}`}>
                   Security
@@ -196,6 +200,8 @@ export default function TermsPage() {
 
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "sla"}
                 onClick={() => {
                   setActiveTab("sla")
                   window.location.hash = "sla"
@@ -206,7 +212,7 @@ export default function TermsPage() {
                     : "border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white/5"
                 }`}
               >
-                <Zap className="h-4 w-4 shrink-0" />
+                <Zap className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>SLA Guarantee</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${activeTab === "sla" ? "bg-white/20 text-white" : "bg-white/10 text-gray-400"}`}>
                   99.9%
@@ -217,25 +223,32 @@ export default function TermsPage() {
 
           {/* Search bar & Expand / Collapse controls */}
           <div className="mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="relative w-full sm:w-80">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <search className="relative w-full sm:w-80">
+              <label htmlFor="terms-search" className="sr-only">
+                Search terms and policies
+              </label>
+              <Search aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
               <input
-                type="text"
+                id="terms-search"
+                type="search"
+                autoCorrect="off"
+                spellCheck={false}
                 placeholder={`Search in ${currentPolicy.title}...`}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-secondary bg-white/90 dark:bg-[#0c0e17] text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 shadow-sm"
+                className="w-full pl-9 pr-14 py-2 text-base sm:text-sm rounded-xl border border-secondary bg-white/90 dark:bg-[#0c0e17] text-gray-900 dark:text-white placeholder-gray-500 focus:border-blue-500 shadow-sm"
               />
               {searchQuery && (
                 <button
                   type="button"
+                  aria-label="Clear search"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-gray-200"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
                 >
                   Clear
                 </button>
               )}
-            </div>
+            </search>
 
             <div className="flex items-center gap-2 self-end sm:self-auto text-xs font-mono">
               <button
@@ -324,7 +337,7 @@ export default function TermsPage() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </div>

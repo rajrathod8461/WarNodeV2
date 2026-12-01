@@ -66,7 +66,7 @@ export default function ContactPage() {
       <div className="relative z-10">
         <Navbar />
 
-        <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-32 sm:px-6 lg:px-8">
+        <main id="main-content" tabIndex={-1} className="relative mx-auto max-w-5xl px-4 pb-20 pt-32 sm:px-6 lg:px-8">
           <motion.header
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -195,7 +195,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="button-primary text-white orbitron-font px-6 py-3 rounded-md text-sm font-semibold inline-flex items-center gap-2 hover:scale-105 transition-transform"
                 >
-                  <Users className="h-4 w-4" />
+                  <Users className="h-4 w-4" aria-hidden="true" />
                   {t("contact.joinCommunity")}
                 </a>
                 <a
@@ -204,14 +204,14 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 border border-gray-200 dark:border-white/10 px-6 py-3 rounded-md text-sm font-semibold inline-flex items-center gap-2 transition-colors"
                 >
-                  <BookOpen className="h-4 w-4" />
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
                   {t("contact.viewDocs")}
-                  <ExternalLink className="h-4 w-4" />
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
           </motion.div>
-        </div>
+        </main>
       </div>
 
       <Footer />

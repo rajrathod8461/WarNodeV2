@@ -54,8 +54,11 @@ export default function DiscordBanner({
                         <img
                             src={WUMPUS_DANCE}
                             alt=""
+                            width={144}
+                            height={144}
                             className="h-28 w-auto md:h-36 drop-shadow-lg"
                             loading="lazy"
+                            decoding="async"
                         />
                     </motion.div>
 
@@ -72,8 +75,11 @@ export default function DiscordBanner({
                                     <img
                                         src={WUMPUS_HI}
                                         alt=""
+                                        width={80}
+                                        height={80}
                                         className="h-16 w-auto md:h-20"
                                         loading="lazy"
+                                        decoding="async"
                                     />
                                 </motion.div>
                                 <a
@@ -113,6 +119,10 @@ export default function DiscordBanner({
                                 <img
                                     src="/joinus.png"
                                     alt="Join Discord"
+                                    width={216}
+                                    height={64}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="w-auto h-12 md:h-16 "
                                 />
                             </a>

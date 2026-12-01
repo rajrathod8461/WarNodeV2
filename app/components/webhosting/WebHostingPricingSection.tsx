@@ -127,6 +127,8 @@ export default function WebHostingPricingSection() {
               {config.planTypes.map((planType) => (
                 <button
                   key={planType.id}
+                  type="button"
+                  aria-pressed={selectedPlanType === planType.id}
                   onClick={() => setSelectedPlanType(planType.id)}
                   className={`flex items-center gap-3 px-4 backdrop-blur-sm py-2 rounded-tl-2xl rounded-br-2xl font-medium transition-all duration-300 ${selectedPlanType === planType.id
                       ? "button-primary border-primary text-button-primary shadow-lg"

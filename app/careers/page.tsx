@@ -98,6 +98,7 @@ export default function CareersPage() {
       <div className="relative z-10">
         <Navbar />
 
+        <main id="main-content" tabIndex={-1}>
         {/* ─── Polished Careers Hero ─── */}
         <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
@@ -123,12 +124,13 @@ export default function CareersPage() {
             </motion.p>
             
             <motion.button 
+              type="button"
               onClick={scrollToPositions}
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
               className="button-primary text-white orbitron-font px-8 py-4 rounded-md text-sm font-bold transition-all flex items-center gap-2 group"
             >
               View Open Positions
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </motion.button>
           </div>
         </section>
@@ -354,6 +356,7 @@ export default function CareersPage() {
           customSubtitle="Get to know us better before applying"
           customDescription="Join thousands of developers and gamers in our Discord community. Chat with the team, ask questions, and see how we operate."
         />
+        </main>
 
         <style>{`
           /* Hide the generic footer Discord banner on this page to avoid duplicates */

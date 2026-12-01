@@ -1,9 +1,11 @@
 "use client"
 
+import { useState } from "react"
 import Image from "next/image"
-import { Star, CheckCircle2 } from "lucide-react"
+import { Star, CheckCircle2, Pause, Play } from "lucide-react"
 import { FaDiscord } from "react-icons/fa6"
 import reviewsData from "../config/sections/reviews.json"
+import { usePrefersReducedMotion } from "./premium/hooks/usePrefersReducedMotion"
 
 export interface ReviewItem {
   id: string
@@ -15,6 +17,9 @@ export interface ReviewItem {
 }
 
 export default function WallOfLove() {
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const [isPaused, setIsPaused] = useState(false)
+  const effectivePaused = prefersReducedMotion || isPaused
   const reviews = reviewsData as ReviewItem[]
 
   // Split into 2 rows for smooth multi-lane scrolling
@@ -22,9 +27,9 @@ export default function WallOfLove() {
   const row2 = reviews.slice(8)
 
   return (
-    <section id="reviews" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gray-50 dark:bg-[#0a0b0f] transition-colors duration-300">
+    <section id="reviews" className="below-fold-section py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gray-50 dark:bg-[#0a0b0f] transition-colors duration-300">
       {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div aria-hidden="true" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Section Header */}
@@ -58,7 +63,10 @@ export default function WallOfLove() {
       <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] space-y-5">
         {/* Row 1: Leftward Scrolling Track */}
         <div className="flex overflow-hidden group">
-          <div className="flex gap-5 shrink-0 animate-scroll-tech pause-hover will-change-transform py-1 items-stretch">
+          <div
+            style={{ animationPlayState: effectivePaused ? "paused" : "running" }}
+            className="flex gap-5 shrink-0 animate-scroll-tech pause-hover will-change-transform py-1 items-stretch"
+          >
             {[...row1, ...row1].map((review, idx) => (
               <ReviewCard key={`r1-${review.id}-${idx}`} review={review} />
             ))}
@@ -67,12 +75,34 @@ export default function WallOfLove() {
 
         {/* Row 2: Rightward Scrolling Track */}
         <div className="flex overflow-hidden group">
-          <div className="flex gap-5 shrink-0 animate-scroll-tech-reverse pause-hover will-change-transform py-1 items-stretch">
+          <div
+            style={{ animationPlayState: effectivePaused ? "paused" : "running" }}
+            className="flex gap-5 shrink-0 animate-scroll-tech-reverse pause-hover will-change-transform py-1 items-stretch"
+          >
             {[...row2, ...row2].map((review, idx) => (
               <ReviewCard key={`r2-${review.id}-${idx}`} review={review} />
             ))}
           </div>
         </div>
+      </div>
+      <div className="mt-6 flex justify-center">
+        <button
+          type="button"
+          onClick={() => setIsPaused((prev) => !prev)}
+          className="inline-flex items-center gap-1.5 rounded-full border border-secondary bg-white/80 dark:bg-white/5 px-3.5 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 transition-colors hover:border-blue-500/50 hover:text-gray-900 dark:hover:text-white"
+        >
+          {effectivePaused ? (
+            <>
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Play reviews marquee</span>
+            </>
+          ) : (
+            <>
+              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Pause reviews marquee</span>
+            </>
+          )}
+        </button>
       </div>
     </section>
   )

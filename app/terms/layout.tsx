@@ -7,7 +7,7 @@ export const metadata = buildPageMetadata(pageSeo.terms)
 export default function TermsLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <PageSeoContent pageKey="terms" />
+      <PageSeoContent pageKey="terms" as="h2" />
       {children}
     </>
   )

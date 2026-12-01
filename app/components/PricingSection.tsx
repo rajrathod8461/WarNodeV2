@@ -181,7 +181,11 @@ export default function PricingSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mb-8"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-1.5 rounded-xl bg-white/40 dark:bg-white/[0.03] border border-gray-200/80 dark:border-white/10 backdrop-blur-md">
+          <div
+            role="tablist"
+            aria-label="Hosting service categories"
+            className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-1.5 rounded-xl bg-white/40 dark:bg-white/[0.03] border border-gray-200/80 dark:border-white/10 backdrop-blur-md"
+          >
             {CATEGORIES.map((cat) => {
               const Icon = cat.icon
               const isActive = activeCategoryId === cat.id
@@ -189,9 +193,11 @@ export default function PricingSection() {
               return (
                 <button
                   key={cat.id}
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveCategoryId(cat.id)}
                   type="button"
-                  className={`relative flex items-center gap-3 p-3.5 sm:p-4 rounded-lg transition-all duration-300 text-left outline-none cursor-pointer ${
+                  className={`relative flex items-center gap-3 p-3.5 sm:p-4 rounded-lg transition-all duration-300 text-left cursor-pointer ${
                     isActive
                       ? "text-gray-900 dark:text-white"
                       : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/[0.04]"

@@ -46,7 +46,10 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ className = 
   return (
     <div className={`relative ${className}`} ref={dropdownRef}>
       <Select value={language} onValueChange={handleLanguageChange}>
-        <SelectTrigger className="flex items-center justify-center px-2 py-2 rounded-lg  border border-transparent transition-colors duration-300 text-gray-700 dark:text-gray-200 hover:text-icon-text-primary dark:hover:text-icon-text-primary w-10 h-10 p-0">  {/* ed81a6ecacfe792662b9f3bd82bfa5fe */}
+        <SelectTrigger
+          aria-label="Select language"
+          className="flex items-center justify-center px-2 py-2 rounded-lg  border border-transparent transition-colors duration-300 text-gray-700 dark:text-gray-200 hover:text-icon-text-primary dark:hover:text-icon-text-primary w-10 h-10 p-0"
+        >
           <CountryFlag
             code={currentLanguage.flag}
             alt={`${currentLanguage.nativeName} flag`}

@@ -11,10 +11,12 @@ export default function VPSPageClient() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#0a0b0f] transition-colors duration-300">
       <Navbar />
-      <VPSPricingSectionWrapper />
-      <OSSelectionSection />
-      <FeaturesSection />
-      <LocationsSection />
+      <main id="main-content" tabIndex={-1}>
+        <VPSPricingSectionWrapper />
+        <OSSelectionSection />
+        <FeaturesSection />
+        <LocationsSection />
+      </main>
       <Footer />
     </div>
   )

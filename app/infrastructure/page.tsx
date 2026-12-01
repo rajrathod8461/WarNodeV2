@@ -100,11 +100,12 @@ export default function InfrastructurePage() {
     <div className="min-h-screen bg-gray-50 dark:bg-[#0a0b0f] transition-colors duration-300">
       <Navbar />
 
+      <main id="main-content" tabIndex={-1}>
       {/* ─── Hero ─── */}
       <section className="pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <div className="card-primary mb-4 inline-flex items-center gap-2 rounded-tl-2xl rounded-br-2xl border border-secondary px-4 py-2">
-            <Server className="w-4 h-4 icon-text-primary" />
+            <Server className="w-4 h-4 icon-text-primary" aria-hidden="true" />
             <span className="icon-text-primary text-sm font-medium">Enterprise Infrastructure</span>
           </div>
           <h1 className="orbitron-font mb-4 text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white">
@@ -112,6 +113,7 @@ export default function InfrastructurePage() {
             <span className="icon-text-primary relative inline-block">
               Infrastructure
               <motion.svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 1418 125"
                 className="absolute left-0 w-full text-icon-text-primary top-full -mt-1 pointer-events-none"
@@ -132,12 +134,15 @@ export default function InfrastructurePage() {
       {/* ─── Spec Explorer ─── */}
       <section className="pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {/* Category tabs */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div role="tablist" aria-label="Infrastructure specification categories" className="flex flex-wrap gap-2 mb-8">
           {SPECS.map((s, i) => {
             const Icon = s.icon
             return (
               <button
                 key={s.category}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === i}
                 onClick={() => setActiveCategory(i)}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-md border text-sm font-semibold transition-all orbitron-font ${
                   activeCategory === i
@@ -145,7 +150,7 @@ export default function InfrastructurePage() {
                     : 'border-primary card-primary text-gray-500 dark:text-gray-400 hover:hover-gradient hover:border-secondary hover:text-icon-text-primary'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4" aria-hidden="true" />
                 {s.category}
               </button>
             )
@@ -252,6 +257,7 @@ export default function InfrastructurePage() {
           ))}
         </motion.div>
       </section>
+      </main>
 
       <Footer />
     </div>

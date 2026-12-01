@@ -10,6 +10,7 @@ import uiConfig from "../config/sections/ui.json"
 const config = heroConfig as HeroConfig;
 import { ArrowRight, Server, Shield, Clock, Users } from "lucide-react"
 import { useLanguage } from '../contexts/LanguageContext';
+import { usePrefersReducedMotion } from './premium/hooks/usePrefersReducedMotion';
 
 const generateBlurDataURL = () => {
   return 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxZjI5MzciLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxMTE4MjciLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==';
@@ -17,6 +18,7 @@ const generateBlurDataURL = () => {
 
 export default function HeroSection() {
   const { t } = useLanguage();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0)
   const [imagesLoaded, setImagesLoaded] = useState(() => new Set([0]))
   const preloadedRef = useRef(new Set<number>([0]))
@@ -51,6 +53,13 @@ export default function HeroSection() {
       preloadImage(1)
     }, 2000)
 
+    if (prefersReducedMotion) {
+      return () => {
+        clearTimeout(lazyPreload)
+        if (preloadTimeoutRef.current) clearTimeout(preloadTimeoutRef.current)
+      }
+    }
+
     const interval = setInterval(() => {
       setCurrentBannerIndex((prev) => {
         const next = (prev + 1) % config.hero.games.length
@@ -64,7 +73,7 @@ export default function HeroSection() {
       clearTimeout(lazyPreload)
       if (preloadTimeoutRef.current) clearTimeout(preloadTimeoutRef.current)
     }
-  }, [preloadImage, preloadNextImages])
+  }, [preloadImage, preloadNextImages, prefersReducedMotion])
 
   const currentGame = config.hero.games[currentBannerIndex] || config.hero.games[0]
   const partners = config.hero.partners
@@ -202,13 +211,14 @@ export default function HeroSection() {
               alt={`${currentGame.displayName} game banner`}
               fill
               priority={currentBannerIndex === 0}
+              fetchPriority={currentBannerIndex === 0 ? "high" : "low"}
               className={`object-cover object-center w-full h-full transition-opacity duration-700 ${imagesLoaded.has(currentBannerIndex) ? 'opacity-100' : 'opacity-0'
                 }`}
               quality={currentBannerIndex === 0 ? 85 : 75}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 100vw"
               placeholder="blur"
               blurDataURL={generateBlurDataURL()}
-              loading={currentBannerIndex < 3 ? "eager" : "lazy"}
+              loading={currentBannerIndex === 0 ? "eager" : "lazy"}
               style={{
                 objectFit: 'cover',
                 objectPosition: 'center',
@@ -218,18 +228,21 @@ export default function HeroSection() {
               }}
             />
             {!imagesLoaded.has(currentBannerIndex) && (
-              <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 animate-pulse" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 animate-pulse" />
             )}
           </motion.div>
         </AnimatePresence>
         <motion.div
+          aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-b from-gray-50 via-gray-50/40 to-transparent dark:from-[#0a0b0f]/50 dark:via-[#0a0b0f]/10 dark:to-transparent"
         />
         <motion.div
+          aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-gray-50 via-gray-50/60 to-gray-50/40 dark:from-[#0a0b0f] dark:via-[#0a0b0f]/90 dark:to-[#0a0b0f]/40"
         />
       </div>
       <motion.div
+        aria-hidden="true"
         className="absolute top-0 right-0 z-0 pointer-events-none w-screen h-screen overflow-hidden"
         variants={decorativeSvgVariants}
         initial="initial"
@@ -467,7 +480,7 @@ export default function HeroSection() {
                     initial="hidden"
                     animate="visible"
                     whileHover="hover"
-                    className="bg-white/20 dark:bg-white/5 backdrop-blur-sm border border-primary rounded-md hover:border-secondary hover:hover-gradient group transition-all duration-300 relative cursor-pointer"
+                    className="bg-white/20 dark:bg-white/5 backdrop-blur-sm border border-primary rounded-md hover:border-secondary hover:hover-gradient group transition-all duration-300 relative"
                   >
                     <div className="flex justify-between items-start">
                       <div className="flex-1 p-4">
@@ -503,28 +516,32 @@ export default function HeroSection() {
               </motion.div>
             </div>
             <motion.div
-              className="mt-16 md:mt-24 overflow-hidden relative h-16 sm:h-20"
+              className="mt-16 md:mt-24 overflow-hidden relative h-16 sm:h-20 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.5, duration: 0.8 }}
             >
-              <div className="flex gap-24 absolute whitespace-nowrap animate-scroll will-change-transform">
-                {[...partners, ...partners].map((partner, index) => (
+              <div
+                className="flex w-max gap-24 pr-24 whitespace-nowrap animate-scroll will-change-transform items-center"
+              >
+                {[...partners, ...partners, ...partners, ...partners].map((partner, index) => (
                   <div
                     key={`${partner.name}-${index}`}
-                    className="flex-shrink-0 w-[200px] hover:scale-110 transition-transform duration-300"
+                    className="flex-shrink-0 w-[160px] flex items-center justify-center hover:scale-110 transition-transform duration-300"
                   >
                     <Image
                       src={partner.src}
                       alt={`${partner.name} - Our trusted partner`}
                       width={160}
                       height={64}
-                      className={`h-12 sm:h-14 w-auto min-w-[88px] max-w-[160px] object-contain transition-all duration-300 ${
+                      style={{ width: "auto" }}
+                      className={`h-12 sm:h-14 w-auto max-w-[160px] object-contain transition-all duration-300 ${
                         partner.colored
                           ? "opacity-70 grayscale hover:opacity-100 hover:grayscale-0 dark:opacity-90"
                           : "opacity-60 grayscale hover:opacity-100 hover:grayscale-0 dark:opacity-90 dark:brightness-0 dark:invert"
                       }`}
                       loading="lazy"
+                      fetchPriority="low"
                       quality={75}
                       sizes="(max-width: 640px) 120px, 160px"
                       unoptimized={partner.src.endsWith(".svg")}

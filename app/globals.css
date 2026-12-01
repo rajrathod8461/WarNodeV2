@@ -11,12 +11,12 @@
     transform: translateX(0);
   }
   100% {
-    transform: translateX(-100%);
+    transform: translateX(-25%);
   }
 }
 
 .animate-scroll {
-  animation: scroll 30s linear infinite;
+  animation: scroll 28s linear infinite;
 }
 
 @keyframes wumpus-wave {
@@ -215,18 +215,41 @@
 }
 
 @layer base {
-  * {
-    outline: none;
+  :root {
+    color-scheme: light;
   }
-  
+
+  .dark {
+    color-scheme: dark;
+  }
+
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     scrollbar-color: var(--button-primary) transparent;
+    scrollbar-width: thin;
   }
-  
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
+    overflow-wrap: break-word;
+  }
+
+  :where(a, button, summary, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+    outline: 3px solid var(--button-primary);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    :where(a, button, summary, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+      outline: 3px solid Highlight;
+    }
   }
 
   /* Modern Web Guidance: Balanced headlines & orphan-free copy */
@@ -243,23 +266,25 @@
     transition: --icon-primary 0.3s ease, --button-primary 0.3s ease, --text-secondary 0.3s ease, --icon-text-primary 0.3s ease, --hover-gradient 0.3s ease, --border-secondary 0.3s ease, --card-primary 0.3s ease;
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
-    background: transparent;
-  }
-  
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    background-color: var(--button-primary);
-    border-radius: 4px;
-  }
-  
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--button-primary);
-    opacity: 0.8;
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 8px;
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--button-primary);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--button-primary);
+      opacity: 0.8;
+    }
   }
 
   /* Utility to hide scrollbars for horizontal carousels/chips */
@@ -413,22 +438,24 @@
     scrollbar-color: color-mix(in srgb, var(--button-primary) 70%, transparent) transparent;
   }
 
-  .showcase-feature-scroll::-webkit-scrollbar {
-    width: 5px;
-  }
+  @supports not (scrollbar-color: auto) {
+    .showcase-feature-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
 
-  .showcase-feature-scroll::-webkit-scrollbar-track {
-    background: transparent;
-    margin: 6px 0;
-  }
+    .showcase-feature-scroll::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 6px 0;
+    }
 
-  .showcase-feature-scroll::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--button-primary) 55%, transparent);
-    border-radius: 999px;
-  }
+    .showcase-feature-scroll::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--button-primary) 55%, transparent);
+      border-radius: 999px;
+    }
 
-  .showcase-feature-scroll::-webkit-scrollbar-thumb:hover {
-    background: var(--button-primary);
+    .showcase-feature-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--button-primary);
+    }
   }
 
   .dottedfeatures {
@@ -486,7 +513,26 @@
   }
 }
 
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 42rem;
+}
+
+.visually-hidden:not(:focus):not(:active),
+.skip-link:not(:focus):not(:active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .premium-aurora {
     animation: none !important;
   }
@@ -496,6 +542,13 @@
   .animate-scroll-tech-reverse,
   .animate-scroll-tech-seamless,
   .animate-scroll-tech-seamless-reverse {
+    animation: none !important;
+  }
+
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce,
+  .animate-spin {
     animation: none !important;
   }
 }

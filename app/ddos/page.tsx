@@ -9,11 +9,13 @@ export default function DDoSPage() {
   return (
     <div className="min-h-screen bg-gray-50 transition-colors duration-300 dark:bg-[#0a0b0f]">
       <Navbar />
-      <Suspense fallback={null}>
-        <WarShieldPricingSection />
-      </Suspense>
-      <FeaturesSection />
-      <LocationsSection />
+      <main id="main-content" tabIndex={-1}>
+        <Suspense fallback={null}>
+          <WarShieldPricingSection />
+        </Suspense>
+        <FeaturesSection />
+        <LocationsSection />
+      </main>
       <Footer />
     </div>
   )

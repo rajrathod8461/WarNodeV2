@@ -1,8 +1,11 @@
 "use client"
 
+import { useState } from "react"
 import { motion } from "framer-motion"
+import { Pause, Play } from "lucide-react"
 import stackConfig from "../../config/sections/webhosting-stack.json"
 import { useLanguage } from "../../contexts/LanguageContext"
+import { usePrefersReducedMotion } from "../premium/hooks/usePrefersReducedMotion"
 
 type StackTech = (typeof stackConfig.technologies)[number]
 
@@ -38,14 +41,22 @@ function TechPill({ tech }: { tech: StackTech }) {
   )
 }
 
-function TechMarquee({ items, reverse = false }: { items: StackTech[]; reverse?: boolean }) {
+function TechMarquee({
+  items,
+  reverse = false,
+  paused = false,
+}: {
+  items: StackTech[]
+  reverse?: boolean
+  paused?: boolean
+}) {
   const track = [...items, ...items]
 
   return (
     <div className="relative overflow-hidden">
       <motion.div
+        style={{ animationPlayState: paused ? "paused" : "running" }}
         className={`flex w-max gap-4 ${reverse ? "animate-scroll-tech-reverse" : "animate-scroll-tech"} will-change-transform`}
-        aria-hidden={false}
       >
         {track.map((tech, index) => (
           <TechPill key={`${tech.name}-${index}`} tech={tech} />
@@ -57,13 +68,16 @@ function TechMarquee({ items, reverse = false }: { items: StackTech[]; reverse?:
 
 export default function WebHostingTechStack() {
   const { t } = useLanguage()
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const [isPaused, setIsPaused] = useState(false)
+  const effectivePaused = prefersReducedMotion || isPaused
   const technologies = stackConfig.technologies
   const primary = technologies.slice(0, 8)
   const secondary = technologies.slice(8)
 
   return (
-    <section className="relative overflow-hidden bg-gray-50 px-4 py-16 sm:px-6 lg:px-8 dark:bg-[#0a0b0f]">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-icon-text-primary/5 to-transparent" />
+    <section className="below-fold-section relative overflow-hidden bg-gray-50 px-4 py-16 sm:px-6 lg:px-8 dark:bg-[#0a0b0f]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-icon-text-primary/5 to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <motion.div
@@ -91,9 +105,28 @@ export default function WebHostingTechStack() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="space-y-4"
         >
-          <TechMarquee items={primary.length ? primary : technologies} />
-          <TechMarquee items={secondary.length ? secondary : technologies} reverse />
+          <TechMarquee items={primary.length ? primary : technologies} paused={effectivePaused} />
+          <TechMarquee items={secondary.length ? secondary : technologies} reverse paused={effectivePaused} />
         </motion.div>
+        <div className="mt-4 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setIsPaused((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-secondary bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 transition-colors hover:border-blue-500/50 hover:text-gray-900 dark:hover:text-white"
+          >
+            {effectivePaused ? (
+              <>
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Play stack marquee</span>
+              </>
+            ) : (
+              <>
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Pause stack marquee</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </section>
   )

@@ -11,12 +11,14 @@ export default function GamesPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#0a0b0f] transition-colors duration-300">
       <Navbar />
-      <GameServerListWrapper />
-      <FeaturesSection />
-      <PanelShowcase />
-      <LocationsSection />
-      <WallOfLove />
-      <FAQSection />
+      <main id="main-content" tabIndex={-1}>
+        <GameServerListWrapper />
+        <FeaturesSection />
+        <PanelShowcase />
+        <LocationsSection />
+        <WallOfLove />
+        <FAQSection />
+      </main>
       <Footer />
     </div>
   );

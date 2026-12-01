@@ -14,24 +14,25 @@ export default function DedicatedPageClient() {
   return (
     <div className="min-h-screen bg-gray-50 transition-colors duration-300 dark:bg-[#0a0b0f]">
       <Navbar />
-      <VDSPricingSection />
+      <main id="main-content" tabIndex={-1}>
+        <VDSPricingSection />
 
-      <Suspense fallback={null}>
-        <OSSelectionSection />
-      </Suspense>
+        <Suspense fallback={null}>
+          <OSSelectionSection />
+        </Suspense>
 
-      <Suspense fallback={null}>
-        <FeaturesSection />
-      </Suspense>
+        <Suspense fallback={null}>
+          <FeaturesSection />
+        </Suspense>
 
+        <Suspense fallback={null}>
+          <FAQSection />
+        </Suspense>
 
-      <Suspense fallback={null}>
-        <FAQSection />
-      </Suspense>
-
-      <Suspense fallback={null}>
-        <PanelShowcase />
-      </Suspense>
+        <Suspense fallback={null}>
+          <PanelShowcase />
+        </Suspense>
+      </main>
 
       <Suspense fallback={null}>
         <Footer />

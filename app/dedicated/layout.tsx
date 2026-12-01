@@ -7,7 +7,7 @@ export const metadata = buildPageMetadata(pageSeo.dedicated)
 export default function DedicatedLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <PageSeoContent pageKey="dedicated" />
+      <PageSeoContent pageKey="dedicated" as="h2" />
       {children}
     </>
   )

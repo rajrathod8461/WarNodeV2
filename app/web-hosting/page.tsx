@@ -10,11 +10,13 @@ export default function WebHostingPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#0a0b0f] transition-colors duration-300">
       <Navbar />
-      <WebHostingPricingSection />
-      <WebHostingTechStack />
-      <DatabaseUpsellBanner />
-      <FeaturesSection />
-      <LocationsSection />
+      <main id="main-content" tabIndex={-1}>
+        <WebHostingPricingSection />
+        <WebHostingTechStack />
+        <DatabaseUpsellBanner />
+        <FeaturesSection />
+        <LocationsSection />
+      </main>
       <Footer />
     </div>
   );

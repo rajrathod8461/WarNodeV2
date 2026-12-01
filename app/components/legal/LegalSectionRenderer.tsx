@@ -71,7 +71,7 @@ export function LegalSectionRenderer({ section, searchQuery = "" }: LegalSection
             href={`mailto:${part}`}
             className="inline-flex items-center gap-0.5 font-medium text-blue-600 dark:text-blue-400 hover:underline mx-0.5"
           >
-            <Mail className="h-3 w-3 inline shrink-0" />
+            <Mail className="h-3 w-3 inline shrink-0" aria-hidden="true" />
             <span>{part}</span>
           </a>
         )
@@ -86,7 +86,7 @@ export function LegalSectionRenderer({ section, searchQuery = "" }: LegalSection
             className="inline-flex items-center gap-0.5 font-medium text-blue-600 dark:text-blue-400 hover:underline mx-0.5"
           >
             <span>{part}</span>
-            <ExternalLink className="h-3 w-3 inline shrink-0" />
+            <ExternalLink className="h-3 w-3 inline shrink-0" aria-hidden="true" />
           </a>
         )
       }
@@ -101,7 +101,7 @@ export function LegalSectionRenderer({ section, searchQuery = "" }: LegalSection
             className="inline-flex items-center gap-0.5 font-medium text-blue-600 dark:text-blue-400 hover:underline mx-0.5"
           >
             <span>{part}</span>
-            <ExternalLink className="h-3 w-3 inline shrink-0" />
+            <ExternalLink className="h-3 w-3 inline shrink-0" aria-hidden="true" />
           </a>
         )
       }
@@ -126,6 +126,7 @@ export function LegalSectionRenderer({ section, searchQuery = "" }: LegalSection
                   {section.table.headers.map((h, hIdx) => (
                     <th
                       key={hIdx}
+                      scope="col"
                       className="px-4 py-3 font-mono font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                     >
                       {h}
@@ -159,8 +160,8 @@ export function LegalSectionRenderer({ section, searchQuery = "" }: LegalSection
                                   : "bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-400 border-gray-300 dark:border-white/10"
                               }`}
                             >
-                              {isYes && <Check className="h-3 w-3" />}
-                              {isNo && <X className="h-3 w-3" />}
+                              {isYes && <Check className="h-3 w-3" aria-hidden="true" />}
+                              {isNo && <X className="h-3 w-3" aria-hidden="true" />}
                               {cell}
                             </span>
                           ) : (

@@ -29,13 +29,20 @@ export function CurrencySelector({
         setIsDropdownOpen(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsDropdownOpen(false);
+      }
+    };
 
     if (isDropdownOpen) {
       document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('keydown', handleKeyDown);
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isDropdownOpen]);
 
@@ -83,6 +90,10 @@ export function CurrencySelector({
   return (
     <div ref={dropdownRef} className={`relative ${className}`}>
       <motion.button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={isDropdownOpen}
+        aria-label={`Currency: ${selectedCurrency.code}`}
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
         variants={buttonVariants}
         initial="initial"
@@ -96,6 +107,7 @@ export function CurrencySelector({
         <motion.div
           animate={{ rotate: isDropdownOpen ? 180 : 0 }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
+          aria-hidden="true"
         >
           <ChevronDown className="w-4 h-4" />
         </motion.div>
@@ -122,6 +134,8 @@ export function CurrencySelector({
       <AnimatePresence>
         {isDropdownOpen && (
           <motion.div
+            role="listbox"
+            aria-label="Select currency"
             variants={dropdownVariants}
             initial="hidden"
             animate="visible"
@@ -131,6 +145,9 @@ export function CurrencySelector({
             {config.currency.supportedCurrencies.map((currency, index) => (
               <motion.button
                 key={currency.code}
+                type="button"
+                role="option"
+                aria-selected={selectedCurrency.code === currency.code}
                 onClick={() => {
                   onCurrencyChange(currency);
                   setIsDropdownOpen(false);

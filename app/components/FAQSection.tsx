@@ -80,6 +80,7 @@ export default function FAQSection() {
                 {t('faq.title').split(' ').slice(0, -1).join(' ')} <span className="icon-text-primary relative inline-block">
                   {t('faq.title').split(' ').slice(-1)[0]}
                   <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 1729 149"
                     className="absolute left-0 w-full text-icon-text-primary top-full -mt-1 pointer-events-none"
@@ -107,6 +108,10 @@ export default function FAQSection() {
                   className="bg-white dark:bg-gray-900/5 backdrop-blur-sm border border-secondary rounded-md overflow-hidden hover:bg-gray-50 dark:hover:bg-transparent hover:border-secondary dark:hover:border-secondary hover:hover-gradient dark:hover:hover-gradient hover:text-icon-text-primary dark:hover:text-icon-text-primary transition-all duration-300"
                 >
                   <button
+                    type="button"
+                    id={`faq-question-${index}`}
+                    aria-expanded={openIndex === index}
+                    aria-controls={`faq-answer-${index}`}
                     onClick={() => setOpenIndex(openIndex === index ? null : index)}
                     className="w-full px-4 sm:px-3 py-3 sm:py-3 flex items-center text-left gap-2 sm:gap-4"
                   >
@@ -115,14 +120,17 @@ export default function FAQSection() {
                     </span>
                     <span className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white group-hover:text-icon-text-primary dark:group-hover:text-icon-text-primary">{faq.question}</span>
                     {openIndex === index ? (
-                      <TbChevronDownRight className="w-5 h-5 icon-text-primary dark:icon-text-primary ml-auto" />
+                      <TbChevronDownRight aria-hidden="true" className="w-5 h-5 icon-text-primary dark:icon-text-primary ml-auto" />
                     ) : (
-                      <TbChevronUpRight className="w-5 h-5 icon-text-primary dark:icon-text-primary ml-auto" />
+                      <TbChevronUpRight aria-hidden="true" className="w-5 h-5 icon-text-primary dark:icon-text-primary ml-auto" />
                     )}
                   </button>
                   <div
-                    className={`px-4 sm:px-6 transition-all duration-300 overflow-hidden ${openIndex === index ? "pb-3 sm:pb-4 pl-[52px] sm:pl-[72px]" : "h-0"
-                      }`}
+                    id={`faq-answer-${index}`}
+                    role="region"
+                    aria-labelledby={`faq-question-${index}`}
+                    hidden={openIndex !== index}
+                    className="px-4 sm:px-6 pb-3 sm:pb-4 pl-[52px] sm:pl-[72px]"
                   >
                     <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base">{faq.answer}</p>
                   </div>

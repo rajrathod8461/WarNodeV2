@@ -47,6 +47,17 @@ export default function CookieConsent() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!showPopup) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowPopup(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [showPopup]);
+
   const handleAcceptAll = () => {
     const allAccepted = {
       necessary: true,
@@ -99,13 +110,14 @@ export default function CookieConsent() {
             className="fixed bottom-6 right-6 z-50"
           >
             <motion.button
+              type="button"
               onClick={() => setShowPopup(true)}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               className="w-16 h-16 button-primary text-button-primary rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group"
               aria-label={t('cookies.openSettings')}
             >
-              <Cookie className="w-8 h-8 group-hover:rotate-12 transition-transform duration-300" />
+              <Cookie className="w-8 h-8 group-hover:rotate-12 transition-transform duration-300" aria-hidden="true" />
             </motion.button>
           </motion.div>
         )}
@@ -121,6 +133,9 @@ export default function CookieConsent() {
             onClick={() => setShowPopup(false)}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="cookie-consent-title"
               initial={{ scale: 0.8, opacity: 0, y: 50 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.8, opacity: 0, y: 50 }}
@@ -131,11 +146,11 @@ export default function CookieConsent() {
               <div className="p-6 border-b border-gray-200/50 dark:border-white/10">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 card-primary border border-secondary rounded-full flex items-center justify-center">
+                    <div className="w-12 h-12 card-primary border border-secondary rounded-full flex items-center justify-center" aria-hidden="true">
                       <Cookie className="w-6 h-6 icon-text-primary" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-bold text-gray-900 dark:text-white orbitron-font">
+                      <h2 id="cookie-consent-title" className="text-xl font-bold text-gray-900 dark:text-white orbitron-font">
                         {t('cookies.title')}
                       </h2>
                       <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -144,10 +159,12 @@ export default function CookieConsent() {
                     </div>
                   </div>
                   <button
+                    type="button"
+                    aria-label="Close cookie preferences"
                     onClick={() => setShowPopup(false)}
                     className="p-2 hover:hover-gradient hover:border-secondary rounded-lg transition-all duration-300"
                   >
-                    <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                    <X className="w-5 h-5 text-gray-500 dark:text-gray-400" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -161,13 +178,15 @@ export default function CookieConsent() {
                   <div className="space-y-4">
                     <div className="flex flex-col sm:flex-row gap-3">
                       <button
+                        type="button"
                         onClick={handleAcceptAll}
                         className="flex-1 button-primary text-button-primary px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center gap-2"
                       >
-                        <Check className="w-5 h-5" />
+                        <Check className="w-5 h-5" aria-hidden="true" />
                         {t('cookies.acceptAll')}
                       </button>
                       <button
+                        type="button"
                         onClick={handleRejectAll}
                         className="flex-1 bg-white/10 dark:bg-white/5 backdrop-blur-sm border border-gray-200/50 dark:border-white/10 hover:hover-gradient hover:border-secondary text-gray-900 dark:text-white px-6 py-3 rounded-lg font-medium transition-all duration-300"
                       >
@@ -175,10 +194,11 @@ export default function CookieConsent() {
                       </button>
                     </div>
                     <button
+                      type="button"
                       onClick={() => setShowSettings(true)}
                       className="w-full icon-text-primary hover:text-icon-text-primary/80 px-6 py-2 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center gap-2"
                     >
-                      <Settings className="w-4 h-4" />
+                      <Settings className="w-4 h-4" aria-hidden="true" />
                       {t('cookies.customize')}
                     </button>
                   </div>
@@ -189,7 +209,7 @@ export default function CookieConsent() {
                         <h3 className="font-semibold text-gray-900 dark:text-white orbitron-font">
                           {t('cookies.necessary.title')}
                         </h3>
-                        <div className="w-12 h-6 button-primary rounded-full flex items-center justify-end px-1 shadow-lg">
+                        <div className="w-12 h-6 button-primary rounded-full flex items-center justify-end px-1 shadow-lg" aria-hidden="true">
                           <div className="w-4 h-4 bg-white rounded-full shadow-sm"></div>
                         </div>
                       </div>
@@ -200,10 +220,14 @@ export default function CookieConsent() {
 
                     <div className="bg-white/10 dark:bg-white/5 backdrop-blur-sm border border-gray-200/50 dark:border-white/10 rounded-lg p-4 hover:hover-gradient hover:border-secondary transition-all duration-300">
                       <div className="flex items-center justify-between mb-2">
-                        <h3 className="font-semibold text-gray-900 dark:text-white orbitron-font">
+                        <h3 id="cookie-preferences-label" className="font-semibold text-gray-900 dark:text-white orbitron-font">
                           {t('cookies.preferences.title')}
                         </h3>
                         <button
+                          type="button"
+                          role="switch"
+                          aria-checked={cookiePreferences.preferences}
+                          aria-labelledby="cookie-preferences-label"
                           onClick={() => togglePreference('preferences')}
                           className={`w-12 h-6 rounded-full flex items-center px-1 transition-all duration-300 shadow-lg ${cookiePreferences.preferences
                               ? 'button-primary justify-end shadow-icon-text-primary/25'
@@ -220,12 +244,14 @@ export default function CookieConsent() {
 
                     <div className="flex flex-col sm:flex-row gap-3 pt-4 bg-white/10 dark:bg-white/5 backdrop-blur-sm border border-gray-200/50 dark:border-white/10 rounded-lg p-4 hover:hover-gradient hover:border-secondary transition-all duration-300">
                       <button
+                        type="button"
                         onClick={handleSavePreferences}
                         className="flex-1 button-primary text-button-primary px-6 py-3 rounded-lg font-medium transition-all duration-300 shadow-lg hover:hover-gradient hover:shadow-icon-text-primary/25"
                       >
                         {t('cookies.savePreferences')}
                       </button>
                       <button
+                        type="button"
                         onClick={() => setShowSettings(false)}
                         className="flex-1 bg-white/10 dark:bg-white/5 backdrop-blur-sm border border-gray-200/50 dark:border-white/10 hover:hover-gradient hover:border-secondary text-gray-900 dark:text-white px-6 py-3 rounded-lg font-medium transition-all duration-300"
                       >

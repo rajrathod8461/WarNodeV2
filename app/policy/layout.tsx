@@ -7,7 +7,7 @@ export const metadata = buildPageMetadata(pageSeo.policy)
 export default function PolicyLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <PageSeoContent pageKey="policy" />
+      <PageSeoContent pageKey="policy" as="h2" />
       {children}
     </>
   )

@@ -53,7 +53,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-gray-50 transition-colors duration-300 dark:bg-[#0a0b0f]">
       <Navbar />
 
-      <div className="relative overflow-hidden">
+      <main id="main-content" tabIndex={-1} className="relative overflow-hidden">
         {/* Background gradient overlay */}
         <div className="absolute inset-0 pointer-events-none">
           <div
@@ -171,25 +171,32 @@ export default function PrivacyPage() {
 
           {/* Search bar & Controls */}
           <div className="mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="relative w-full sm:w-80">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <search className="relative w-full sm:w-80">
+              <label htmlFor="privacy-search" className="sr-only">
+                Search privacy policy sections
+              </label>
+              <Search aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
               <input
-                type="text"
+                id="privacy-search"
+                type="search"
+                autoCorrect="off"
+                spellCheck={false}
                 placeholder="Search privacy clauses, data rows..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-secondary bg-white/90 dark:bg-[#0c0e17] text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 shadow-sm"
+                className="w-full pl-9 pr-14 py-2 text-base sm:text-sm rounded-xl border border-secondary bg-white/90 dark:bg-[#0c0e17] text-gray-900 dark:text-white placeholder-gray-500 focus:border-blue-500 shadow-sm"
               />
               {searchQuery && (
                 <button
                   type="button"
+                  aria-label="Clear search"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-gray-200"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
                 >
                   Clear
                 </button>
               )}
-            </div>
+            </search>
 
             <div className="flex items-center gap-2 self-end sm:self-auto text-xs font-mono">
               <button
@@ -260,14 +267,14 @@ export default function PrivacyPage() {
                   href="mailto:privacy@warnode.cloud"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm button-primary text-button-primary shadow-sm hover:shadow-md transition-all hover:opacity-90 active:scale-95"
                 >
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>Email Privacy Desk</span>
                 </a>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </div>

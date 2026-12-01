@@ -19,11 +19,14 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Pause,
+  Play,
   type LucideIcon,
 } from "lucide-react"
 import showcaseConfig from "@/app/config/sections/showcase.json"
 import { useLanguage } from "../contexts/LanguageContext"
 import uiConfig from "@/app/config/sections/ui.json"
+import { usePrefersReducedMotion } from "./premium/hooks/usePrefersReducedMotion"
 
 interface ShowcaseCard {
   id: number
@@ -50,6 +53,9 @@ const iconMap: Record<string, LucideIcon> = {
 
 export default function PanelShowcase() {
   const { t } = useLanguage()
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const [isAutoPaused, setIsAutoPaused] = useState(false)
+  const effectivePaused = prefersReducedMotion || isAutoPaused
   const [activeCard, setActiveCard] = useState(0)
   const [progress, setProgress] = useState(0)
   const [scrollHints, setScrollHints] = useState({ top: false, bottom: true })
@@ -106,6 +112,7 @@ export default function PanelShowcase() {
   )
 
   useEffect(() => {
+    if (effectivePaused) return
     const duration = showcaseConfig.showcase.settings.autoAdvanceInterval || 6000
     const intervalMs = 50
     const step = (100 * intervalMs) / duration
@@ -120,7 +127,7 @@ export default function PanelShowcase() {
     }, intervalMs)
 
     return () => clearInterval(timer)
-  }, [activeCard])
+  }, [activeCard, effectivePaused])
 
   useEffect(() => {
     if (progress >= 100) {
@@ -224,7 +231,7 @@ export default function PanelShowcase() {
           {/* Header Row */}
           <div className="mb-2.5 flex items-center justify-between px-1">
             <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
               </span>
@@ -232,21 +239,33 @@ export default function PanelShowcase() {
                 {t("panelShowcase.featuresLabel")}
               </span>
             </div>
-            <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-white/[0.06] border border-gray-200 dark:border-white/10 text-[11px] font-mono">
-              <span className="font-bold text-blue-600 dark:text-blue-400">{activeCard + 1}</span>
-              <span className="text-gray-400 dark:text-gray-500">/</span>
-              <span className="text-gray-600 dark:text-gray-400 font-semibold">{showcaseCards.length}</span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsAutoPaused((prev) => !prev)}
+                aria-label={effectivePaused ? "Play feature showcase" : "Pause feature showcase"}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 dark:bg-white/[0.06] border border-gray-200 dark:border-white/10 text-[11px] font-medium text-gray-600 dark:text-gray-300"
+              >
+                {effectivePaused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
+              </button>
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-white/[0.06] border border-gray-200 dark:border-white/10 text-[11px] font-mono">
+                <span className="font-bold text-blue-600 dark:text-blue-400">{activeCard + 1}</span>
+                <span className="text-gray-400 dark:text-gray-500">/</span>
+                <span className="text-gray-600 dark:text-gray-400 font-semibold">{showcaseCards.length}</span>
+              </div>
             </div>
           </div>
 
           {/* Smooth Carousel Container with Subtle Edge Fades */}
           <div className="relative w-full">
-            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-4 bg-gradient-to-r from-gray-50 dark:from-[#0a0b0f] to-transparent z-10" />
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-gray-50 dark:from-[#0a0b0f] to-transparent z-10" />
+            <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 bottom-0 w-4 bg-gradient-to-r from-gray-50 dark:from-[#0a0b0f] to-transparent z-10" />
+            <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-gray-50 dark:from-[#0a0b0f] to-transparent z-10" />
 
             <div
               ref={mobileTabsContainerRef}
-              className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-1 px-1"
+              role="tablist"
+              aria-label="Control panel features"
+              className="flex items-center gap-2 overflow-x-auto overscroll-x-contain no-scrollbar scroll-smooth py-1 px-1"
             >
               {showcaseCards.map((card, index) => {
                 const Icon = card.icon
@@ -258,6 +277,8 @@ export default function PanelShowcase() {
                       mobileTabRefs.current[index] = el
                     }}
                     type="button"
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => handleCardClick(index)}
                     className={`relative shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 border ${isActive
                       ? "border-blue-500/80 bg-blue-500/15 text-white shadow-sm ring-1 ring-blue-400/40"
@@ -290,7 +311,7 @@ export default function PanelShowcase() {
           >
             <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
               <div className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
                 </span>
@@ -298,9 +319,19 @@ export default function PanelShowcase() {
                   {t("panelShowcase.featuresLabel")}
                 </p>
               </div>
-              <span className="font-mono rounded-full border border-gray-200 dark:border-white/10 bg-white/60 dark:bg-white/5 px-2.5 py-0.5 text-xs font-bold text-blue-600 dark:text-blue-400">
-                {t("panelShowcase.featuresCount")}
-              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setIsAutoPaused((prev) => !prev)}
+                  aria-label={effectivePaused ? "Play feature showcase" : "Pause feature showcase"}
+                  className="inline-flex items-center justify-center rounded-full border border-gray-200 dark:border-white/10 bg-white/60 dark:bg-white/5 p-1 text-gray-600 dark:text-gray-300 hover:border-blue-500/40"
+                >
+                  {effectivePaused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
+                </button>
+                <span className="font-mono rounded-full border border-gray-200 dark:border-white/10 bg-white/60 dark:bg-white/5 px-2.5 py-0.5 text-xs font-bold text-blue-600 dark:text-blue-400">
+                  {t("panelShowcase.featuresCount")}
+                </span>
+              </div>
             </div>
 
             <div className="relative overflow-hidden rounded-tl-2xl rounded-br-2xl border border-secondary bg-white backdrop-blur-xl shadow-lg dark:bg-gray-950/20">
