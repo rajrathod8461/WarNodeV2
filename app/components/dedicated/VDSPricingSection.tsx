@@ -376,32 +376,33 @@ export default function VDSPricingSection() {
                           : "border-secondary bg-white dark:bg-gray-950/20 hover:border-secondary"
                       }`}
                     >
-                      {/* Top-Right Status / Plan Badge */}
-                      {outOfStock ? (
-                        <div className="absolute top-4 right-4 z-10">
-                          <span className="rounded-tl-2xl rounded-br-2xl bg-red-600 px-3 py-1 text-xs font-semibold text-white shadow-sm">
-                            Out of stock
-                          </span>
-                        </div>
-                      ) : plan.badge ? (
-                        <div className="absolute top-4 right-4 z-10">
-                          <span className="button-primary rounded-tl-2xl rounded-br-2xl px-3 py-1 text-xs font-semibold text-white shadow-sm">
-                            {plan.badge}
-                          </span>
-                        </div>
-                      ) : null}
-
                       <div className="p-6">
+                        {/* Top Status / Plan Badge Row */}
+                        <div className="mb-4 flex min-h-[26px] items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                            Bare Metal
+                          </span>
+                          {outOfStock ? (
+                            <span className="rounded-tl-xl rounded-br-xl bg-red-600 px-3 py-1 text-xs font-semibold text-white shadow-sm shrink-0">
+                              Out of stock
+                            </span>
+                          ) : plan.badge ? (
+                            <span className="button-primary rounded-tl-xl rounded-br-xl px-3 py-1 text-xs font-semibold text-white shadow-sm shrink-0">
+                              {plan.badge}
+                            </span>
+                          ) : null}
+                        </div>
+
                         {/* Top Row: CPU Icon + Plan Name + Subtitle */}
                         <div className="flex items-center gap-3.5 mb-5">
                           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl card-primary border border-secondary">
                             <Cpu className="h-6 w-6 icon-primary" aria-hidden="true" />
                           </div>
-                          <div className="min-w-0 pr-12">
-                            <h3 className="orbitron-font text-lg font-bold text-gray-900 dark:text-white tracking-wide truncate">
+                          <div className="min-w-0 flex-1">
+                            <h3 className="orbitron-font text-lg font-bold text-gray-900 dark:text-white tracking-wide leading-snug">
                               {plan.name}
                             </h3>
-                            <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5 font-medium">
+                            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 font-medium leading-snug">
                               {plan.cpuDetail}
                             </p>
                           </div>
@@ -423,10 +424,10 @@ export default function VDSPricingSection() {
                           <div className="flex items-start gap-2">
                             <Cpu className="w-4 h-4 icon-primary mt-0.5 shrink-0" aria-hidden="true" />
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold text-gray-900 dark:text-white truncate leading-tight">
+                              <p className="text-sm font-semibold text-gray-900 dark:text-white leading-tight">
                                 {plan.cpu}
                               </p>
-                              <p className="text-[11px] text-gray-500 dark:text-gray-400 truncate mt-0.5">
+                              <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">
                                 {plan.cpuDetail}
                               </p>
                             </div>
@@ -436,10 +437,10 @@ export default function VDSPricingSection() {
                           <div className="flex items-start gap-2">
                             <MemoryStick className="w-4 h-4 icon-primary mt-0.5 shrink-0" aria-hidden="true" />
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold text-gray-900 dark:text-white truncate leading-tight">
+                              <p className="text-sm font-semibold text-gray-900 dark:text-white leading-tight">
                                 {plan.ram}
                               </p>
-                              <p className="text-[11px] text-gray-500 dark:text-gray-400 truncate mt-0.5">
+                              <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">
                                 {plan.ramDetail}
                               </p>
                             </div>
@@ -449,10 +450,10 @@ export default function VDSPricingSection() {
                           <div className="flex items-start gap-2">
                             <HardDrive className="w-4 h-4 icon-primary mt-0.5 shrink-0" aria-hidden="true" />
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold text-gray-900 dark:text-white truncate leading-tight">
+                              <p className="text-sm font-semibold text-gray-900 dark:text-white leading-tight">
                                 {plan.storage}
                               </p>
-                              <p className="text-[11px] text-gray-500 dark:text-gray-400 truncate mt-0.5">
+                              <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">
                                 {plan.storageDetail}
                               </p>
                             </div>
@@ -462,10 +463,10 @@ export default function VDSPricingSection() {
                           <div className="flex items-start gap-2">
                             <Wifi className="w-4 h-4 icon-primary mt-0.5 shrink-0" aria-hidden="true" />
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold text-gray-900 dark:text-white truncate leading-tight">
+                              <p className="text-sm font-semibold text-gray-900 dark:text-white leading-tight">
                                 {plan.bandwidth}
                               </p>
-                              <p className="text-[11px] text-gray-500 dark:text-gray-400 truncate mt-0.5">
+                              <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">
                                 {plan.bandwidthDetail}
                               </p>
                             </div>
