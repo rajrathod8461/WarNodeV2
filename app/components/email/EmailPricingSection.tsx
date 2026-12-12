@@ -240,7 +240,7 @@ export default function EmailPricingSection() {
       <div className="relative z-10 mt-16 max-w-7xl mx-auto">
         {/* Header section with Badge, Title, Description, and CurrencySelector */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="text-left mb-8"
@@ -250,7 +250,7 @@ export default function EmailPricingSection() {
               <div className="card-primary mb-4 inline-flex items-center gap-2 rounded-tl-2xl rounded-br-2xl border border-secondary px-4 py-2">
                 <span className="icon-text-primary text-sm">{emailConfig.hero.badge}</span>
               </div>
-              <h2 className="orbitron-font mb-4 text-4xl font-bold text-gray-900 dark:text-white">
+              <h1 className="orbitron-font mb-4 text-4xl font-bold text-gray-900 dark:text-white">
                 {emailConfig.hero.title}{" "}
                 <span className="icon-text-primary relative inline-block">
                   {emailConfig.hero.titleHighlight}
@@ -258,7 +258,7 @@ export default function EmailPricingSection() {
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 1418 125"
                     className="absolute left-0 w-full text-icon-text-primary top-full -mt-1 pointer-events-none"
-                    initial={{ opacity: 0, pathLength: 0 }}
+                    initial={false}
                     animate={{ opacity: 1, pathLength: 1 }}
                     transition={{ duration: 1, delay: 0.5 }}
                   >
@@ -268,7 +268,7 @@ export default function EmailPricingSection() {
                     />
                   </motion.svg>
                 </span>
-              </h2>
+              </h1>
               <p className="max-w-3xl text-md text-gray-600 dark:text-gray-300">
                 {emailConfig.hero.description}
               </p>

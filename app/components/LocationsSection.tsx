@@ -1,11 +1,14 @@
 "use client";
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { memo, useMemo, useState, useEffect } from "react";
-import { Globe } from "@/components/ui/globe";
+import { memo, useMemo, useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import warnodesConfig from "../config/sections/warnodes.json";
 import { useLanguage } from "../contexts/LanguageContext";
 import { CountryFlag } from "./CountryFlag";
+
+const Globe = dynamic(() => import("@/components/ui/globe").then((mod) => mod.Globe), {
+    ssr: false,
+});
 
 type Location = (typeof warnodesConfig.locations)[number];
 
@@ -52,10 +55,13 @@ LocationItem.displayName = 'LocationItem';
 
 const locationGroupOrder = ["india", "global"] as const;
 
-export default function LocationsSection() {
+export default function LocationsSection({ headingTag = "h2" }: { headingTag?: "h1" | "h2" } = {}) {
     const { t } = useLanguage();
     const [isDark, setIsDark] = useState(true);
+    const [shouldMountGlobe, setShouldMountGlobe] = useState(false);
+    const globeContainerRef = useRef<HTMLDivElement>(null);
     const locations = warnodesConfig.locations;
+    const Heading = headingTag;
 
     useEffect(() => {
         const checkTheme = () => {
@@ -71,6 +77,27 @@ export default function LocationsSection() {
         });
 
         return () => observer.disconnect();
+    }, []);
+
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const desktopMq = window.matchMedia("(min-width: 1024px)");
+        if (!desktopMq.matches) return;
+
+        const el = globeContainerRef.current;
+        if (!el) return;
+
+        const io = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    setShouldMountGlobe(true);
+                    io.disconnect();
+                }
+            },
+            { rootMargin: "250px" }
+        );
+        io.observe(el);
+        return () => io.disconnect();
     }, []);
 
     const containerVariants = useMemo(() => ({
@@ -149,11 +176,11 @@ export default function LocationsSection() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        <h2 className="text-xl sm:text-2xl lg:text-4xl xl:text-5xl orbitron-font font-bold text-gray-900 dark:text-white mb-3 sm:mb-4 leading-tight">
+                        <Heading className="text-xl sm:text-2xl lg:text-4xl xl:text-5xl orbitron-font font-bold text-gray-900 dark:text-white mb-3 sm:mb-4 leading-tight">
                             {t("locations.title")}
                             <br />
                             <span className="icon-text-primary">{t("locations.titleHighlight")}</span>
-                        </h2>
+                        </Heading>
 
                         <p className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm lg:text-base mb-4 sm:mb-6 lg:mb-8 leading-relaxed max-w-xl">
                             {t("locations.subtitle")}
@@ -176,14 +203,15 @@ export default function LocationsSection() {
                     </motion.div>
 
                     <motion.div
+                        ref={globeContainerRef}
                         className="relative hidden lg:block lg:h-[600px]"
-                        initial={{ opacity: 0, scale: 0.8 }}
+                        initial={false}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 1, delay: 0.3 }}
                     >
                         <motion.div className="absolute inset-0 flex items-center justify-center">
-                            <Globe config={globeConfig} />
+                            {shouldMountGlobe ? <Globe config={globeConfig} /> : null}
                         </motion.div>
                     </motion.div>
                 </motion.div>

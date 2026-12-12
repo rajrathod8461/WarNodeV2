@@ -142,9 +142,9 @@ export default function Footer() {
 
   // 2. Solutions column (5 links)
   const solutionsLinks: FooterLink[] = [
-    { name: "Minecraft Hosting", href: "/games?game=minecraft&location=mumbai&plan=intel" },
+    { name: "Minecraft Hosting", href: "/games/minecraft" },
     { name: "Game Server Hosting", href: "/games" },
-    { name: "Counter-Strike 2", href: "/games?game=cs2" },
+    { name: "Counter-Strike 2", href: "/games/cs2" },
     { name: "Discord Bot Hosting", href: "/discord-bot" },
     { name: "DDoS Protection", href: "/ddos" },
   ]
@@ -152,6 +152,7 @@ export default function Footer() {
   // 3. Network column
   const networkLinks: FooterLink[] = [
     { name: "Server Locations", href: "/locations" },
+    { name: "Infrastructure", href: "/infrastructure" },
     { name: "WarShield", href: "/ddos" },
     { name: "Network Status", href: links.status, external: true, badgeVariant: "pulse", badge: "live" },
   ]
@@ -211,7 +212,7 @@ export default function Footer() {
     },
     {
       name: "Instagram",
-      href: "https://www.instagram.com/war_nodes?igsh=dmx6OWJlanJiNjU5",
+      href: "https://www.instagram.com/war_nodes",
       icon: FaInstagram,
     },
   ]
@@ -231,11 +232,10 @@ export default function Footer() {
                 <Image
                   src={footerLogoSrc}
                   alt={`${company.name} Logo`}
-                  width={200}
-                  height={60}
+                  width={40}
+                  height={40}
                   className="h-10 w-auto object-contain"
                   style={{ width: "auto" }}
-                  unoptimized
                 />
                 <span className="orbitron-font text-xl font-bold text-gray-900 dark:text-white">
                   {heroSettings.navbar.brandName}
@@ -356,7 +356,7 @@ export default function Footer() {
           {/* Bottom Copyright & Status row */}
           <div className="mt-12 border-t border-gray-200 pt-6 dark:border-white/10">
             <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-              <p className="text-sm text-gray-500 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 © {new Date().getFullYear()} {company.name}. {t("footer.allRightsReserved")}
               </p>
 

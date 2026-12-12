@@ -102,7 +102,7 @@ export default function CareersPage() {
         {/* ─── Polished Careers Hero ─── */}
         <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-            <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               <div className="inline-flex items-center gap-2 card-primary px-4 py-2 rounded-tl-2xl rounded-br-2xl mb-6">
                 <Briefcase className="w-4 h-4 icon-text-primary" />
                 <span className="icon-text-primary text-sm uppercase tracking-wider font-semibold">Join WarNodes</span>
@@ -110,14 +110,14 @@ export default function CareersPage() {
             </motion.div>
             
             <motion.h1 
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
+              initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
               className="orbitron-font text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 dark:text-white leading-tight mb-6 tracking-tight"
             >
-              Build the infrastructure <br className="hidden sm:block" /> behind <span className="icon-text-primary">what's next.</span>
+              Build the infrastructure <br className="hidden sm:block" /> behind <span className="icon-text-primary">what&apos;s next.</span>
             </motion.h1>
             
             <motion.p 
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
+              initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
               className="text-gray-600 dark:text-gray-400 text-sm sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
             >
               Join an elite team engineering ultra-fast, resilient cloud infrastructure. We are looking for passionate builders who want to shape the future of hosting.

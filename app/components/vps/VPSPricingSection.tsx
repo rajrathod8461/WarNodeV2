@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion"
 import { Server, Cpu, MemoryStick, HardDrive } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import type { CSSProperties } from "react"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useRouter } from "next/navigation"
 import Image from "next/image"
 import vpsConfig from "../../config/sections/vps.json"
 import type { VPSConfig, VPSPlan, VPSPlanPrices } from "../../types/vps"
@@ -88,14 +88,39 @@ const CPU_BRAND = {
 const UNAVAILABLE_OPTION_CLASS =
   "cursor-not-allowed border border-dashed border-gray-300/90 bg-gray-100/70 text-gray-500 opacity-50 dark:border-gray-600/60 dark:bg-gray-800/20 dark:text-gray-500"
 
-export default function VPSPricingSection() {
+export interface VPSPricingSectionProps {
+  initialLocation?: string
+  initialCpu?: string
+}
+
+export default function VPSPricingSection({
+  initialLocation,
+  initialCpu,
+}: VPSPricingSectionProps = {}) {
   const router = useRouter()
   const { selectedCurrency, setSelectedCurrency } = useCurrency()
   const { t } = useLanguage()
-  const searchParams = useSearchParams()
-  const [selectedLocation, setSelectedLocation] = useState(config.locations[0].id)
-  const [selectedCPU, setSelectedCPU] = useState(config.planTypes[0].id)
-  const initializedFromUrlRef = useRef(false)
+
+  const validInitialCPU =
+    initialCpu && config.planTypes.some((p) => p.id === initialCpu)
+      ? initialCpu
+      : config.planTypes[0].id
+
+  const resolvedInitialLocation = (() => {
+    let loc =
+      initialLocation && config.locations.some((l) => l.id === initialLocation)
+        ? initialLocation
+        : config.locations[0].id
+    const locCfg = config.locations.find((l) => l.id === loc)
+    if (locCfg && !locCfg.availableCpus.includes(validInitialCPU)) {
+      const fb = config.locations.find((l) => l.availableCpus.includes(validInitialCPU))
+      if (fb) loc = fb.id
+    }
+    return loc
+  })()
+
+  const [selectedLocation, setSelectedLocation] = useState(resolvedInitialLocation)
+  const [selectedCPU, setSelectedCPU] = useState(validInitialCPU)
   const currentLocation = config.locations.find(loc => loc.id === selectedLocation)
   const availableCPUs = currentLocation?.availableCpus || []
   const currentPlans = config.plans[selectedCPU] || config.plans[config.planTypes[0].id]
@@ -119,33 +144,6 @@ export default function VPSPricingSection() {
     if (!newLocation || !newLocation.availableCpus.includes(selectedCPU)) return
     setSelectedLocation(locationId)
   }
-
-  useEffect(() => {
-    if (initializedFromUrlRef.current) return
-    initializedFromUrlRef.current = true
-
-    const requestedLocation = searchParams.get("location")
-    const requestedCPU = searchParams.get("cpu")
-
-    const nextCPU =
-      requestedCPU && config.planTypes.some((planType) => planType.id === requestedCPU)
-        ? requestedCPU
-        : config.planTypes[0].id
-
-    let nextLocation =
-      requestedLocation && config.locations.some((loc) => loc.id === requestedLocation)
-        ? requestedLocation
-        : config.locations[0].id
-
-    const locationConfig = config.locations.find((loc) => loc.id === nextLocation)
-    if (locationConfig && !locationConfig.availableCpus.includes(nextCPU)) {
-      const fallbackLocation = config.locations.find((loc) => loc.availableCpus.includes(nextCPU))
-      if (fallbackLocation) nextLocation = fallbackLocation.id
-    }
-
-    setSelectedCPU(nextCPU)
-    setSelectedLocation(nextLocation)
-  }, [searchParams])
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -175,7 +173,7 @@ export default function VPSPricingSection() {
       </div>
       <div className="relative z-10 mt-16 max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="text-left mb-8"
@@ -185,7 +183,7 @@ export default function VPSPricingSection() {
               <div className="inline-flex items-left gap-2 card-primary px-4 py-1 rounded-tl-2xl rounded-br-2xl mb-4 border border-secondary">
                 <span className="icon-text-primary text-sm">{t('vps.badge')}</span>
               </div>
-              <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 orbitron-font">
+              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 orbitron-font">
                 {t('vps.title').split(" ").slice(0, -1).join(" ")}{" "}
                 <span className="icon-text-primary relative inline-block">
                   {t('vps.title').split(" ").slice(-1)[0]}
@@ -193,7 +191,7 @@ export default function VPSPricingSection() {
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 1418 125"
                     className="absolute left-0 w-full text-icon-text-primary top-full -mt-1 pointer-events-none"
-                    initial={{ opacity: 0, pathLength: 0 }}
+                    initial={false}
                     animate={{ opacity: 1, pathLength: 1 }}
                     transition={{ duration: 1, delay: 0.5 }}
                   >
@@ -203,7 +201,7 @@ export default function VPSPricingSection() {
                     />
                   </motion.svg>
                 </span>
-              </h2>
+              </h1>
               <p className="text-md text-gray-600 max-w-3xl dark:text-gray-300">{t('vps.description')}</p>
             </div>
             <CurrencySelector
@@ -215,14 +213,14 @@ export default function VPSPricingSection() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mb-4"
         >
           <div className="flex flex-col lg:flex-row gap-6 justify-left items-left">
             <div className="flex flex-col items-left">
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3.5">{t('vps.step1')}</h3>
+              <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3.5">{t('vps.step1')}</h2>
               <div className="flex flex-wrap gap-2">
                 {config.locations.map((location) => {
                   const isAvailable = location.availableCpus.includes(selectedCPU)

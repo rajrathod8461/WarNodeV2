@@ -68,7 +68,7 @@ export default function WallOfLove() {
             className="flex gap-5 shrink-0 animate-scroll-tech pause-hover will-change-transform py-1 items-stretch"
           >
             {[...row1, ...row1].map((review, idx) => (
-              <ReviewCard key={`r1-${review.id}-${idx}`} review={review} />
+              <ReviewCard key={`r1-${review.id}-${idx}`} review={review} isDuplicate={idx >= row1.length} />
             ))}
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function WallOfLove() {
             className="flex gap-5 shrink-0 animate-scroll-tech-reverse pause-hover will-change-transform py-1 items-stretch"
           >
             {[...row2, ...row2].map((review, idx) => (
-              <ReviewCard key={`r2-${review.id}-${idx}`} review={review} />
+              <ReviewCard key={`r2-${review.id}-${idx}`} review={review} isDuplicate={idx >= row2.length} />
             ))}
           </div>
         </div>
@@ -125,11 +125,14 @@ function getCardWidthClass(len: number) {
   return "w-[250px] sm:w-[290px] md:w-[310px] lg:w-[330px]"
 }
 
-function ReviewCard({ review }: { review: ReviewItem }) {
+function ReviewCard({ review, isDuplicate = false }: { review: ReviewItem; isDuplicate?: boolean }) {
   const widthClass = getCardWidthClass(review.comment.length)
 
   return (
-    <article className={`${widthClass} shrink-0 flex flex-col justify-between rounded-xl p-5 bg-white/70 dark:bg-[#0c0e17]/85 backdrop-blur-md border border-gray-200/80 dark:border-white/10 hover:border-secondary hover:hover-gradient transition-all duration-300 shadow-sm hover:shadow-lg`}>
+    <article
+      aria-hidden={isDuplicate ? "true" : undefined}
+      className={`${widthClass} shrink-0 flex flex-col justify-between rounded-xl p-5 bg-white/70 dark:bg-[#0c0e17]/85 backdrop-blur-md border border-gray-200/80 dark:border-white/10 hover:border-secondary hover:hover-gradient transition-all duration-300 shadow-sm hover:shadow-lg`}
+    >
       <div className="flex-1 flex flex-col">
         {/* Top Header: User Profile + Stars */}
         <div className="flex items-center justify-between gap-3 mb-3">

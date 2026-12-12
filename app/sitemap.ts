@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next"
 import { siteMetadata } from "./lib/site-metadata"
 
+const LAST_CONTENT_UPDATE = new Date("2026-12-12T00:00:00.000Z")
+
 const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/vps", priority: 0.9, changeFrequency: "weekly" },
@@ -8,6 +10,12 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/database-hosting", priority: 0.9, changeFrequency: "weekly" },
   { path: "/email-hosting", priority: 0.9, changeFrequency: "weekly" },
   { path: "/games", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/games/minecraft", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/games/cs2", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/games/rust", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/games/palworld", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/games/fivem", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/games/hytale", priority: 0.9, changeFrequency: "weekly" },
   { path: "/web-hosting", priority: 0.9, changeFrequency: "weekly" },
   { path: "/discord-bot", priority: 0.9, changeFrequency: "weekly" },
   { path: "/ddos", priority: 0.9, changeFrequency: "weekly" },
@@ -26,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map(({ path, priority, changeFrequency }) => ({
     url: `${base}${path}`,
-    lastModified: new Date(),
+    lastModified: LAST_CONTENT_UPDATE,
     changeFrequency,
     priority,
   }))

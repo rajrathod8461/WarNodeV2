@@ -68,7 +68,7 @@ export default function ContactPage() {
 
         <main id="main-content" tabIndex={-1} className="relative mx-auto max-w-5xl px-4 pb-20 pt-32 sm:px-6 lg:px-8">
           <motion.header
-            initial={{ opacity: 0, y: -20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="mb-16 text-center flex flex-col items-center"
@@ -79,13 +79,13 @@ export default function ContactPage() {
             </div>
 
             <motion.h1 
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
+              initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
               className="orbitron-font mb-4 text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight"
             >
               {t("contact.title").split(' ').slice(0, -1).join(' ')} <span className="icon-text-primary">{t("contact.title").split(' ').slice(-1)[0]}</span>
             </motion.h1>
             <motion.p 
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
+              initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
               className="mx-auto max-w-2xl text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed"
             >
               {t("contact.intro")}

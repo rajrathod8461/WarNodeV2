@@ -126,7 +126,7 @@ export default function VDSPricingSection() {
 
               {/* Title with Doodle Underline */}
               <h1 className="orbitron-font mb-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white tracking-tight flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span>Dedicated Server</span>
+                <span>Dedicated Server</span>{" "}
                 <span className="icon-text-primary relative inline-block">
                   Solutions
                   <svg

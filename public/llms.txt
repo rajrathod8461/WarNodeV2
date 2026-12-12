@@ -1,0 +1,37 @@
+# WarNodes – India's Smoothest Hosting Experience
+
+> India's cloud hosting provider for developers, businesses, and gamers: VPS, Dedicated & VDS servers, Game servers (Minecraft, Rust, Palworld, CS2, FiveM, Hytale), Managed Databases, Web Hosting, Business Email Hosting, and Discord Bot Hosting with WarShield DDoS protection.
+
+## Core Hosting Services
+
+- [VPS Hosting](https://warnode.cloud/vps): AMD EPYC & Intel Xeon VPS with Gen4 NVMe storage and full root access across India and Singapore
+- [Dedicated Servers (Frankfurt)](https://warnode.cloud/dedicated): Bare-metal dedicated servers in Frankfurt, Germany with 1 Gbit unmetered bandwidth
+- [Game Server Hosting](https://warnode.cloud/games): Low-latency game server hosting with instant setup and WarShield DDoS protection
+- [Minecraft Hosting](https://warnode.cloud/games/minecraft): Paper, Purpur & Forge Minecraft hosting in India from ₹59/mo
+- [Counter-Strike 2 Hosting](https://warnode.cloud/games/cs2): Sub-tick & 128-tick CS2 servers from ₹179/mo
+- [Rust Hosting](https://warnode.cloud/games/rust): Automated wipe manager & Oxide/uMod Rust hosting from ₹399/mo
+- [Palworld Hosting](https://warnode.cloud/games/palworld): Dedicated multiplayer Palworld hosting from ₹299/mo
+- [FiveM Hosting](https://warnode.cloud/games/fivem): GTA V RP servers with txAdmin & MySQL from ₹149/mo
+- [Hytale Hosting](https://warnode.cloud/games/hytale): Dedicated Hytale adventure servers from ₹160/mo
+- [Web Hosting](https://warnode.cloud/web-hosting): LiteSpeed web hosting with free SSL, daily backups, and one-click app installs
+- [Database Hosting](https://warnode.cloud/database-hosting): Managed MySQL, PostgreSQL, MongoDB, and Redis hosting from ₹39/mo
+- [Business Email Hosting](https://warnode.cloud/email-hosting): Custom domain business email hosting from ₹39/mo
+- [Discord Bot Hosting](https://warnode.cloud/discord-bot): Always-on hosting for Discord bots
+- [WarShield DDoS Protection](https://warnode.cloud/ddos): Standalone and integrated DDoS mitigation
+
+## Infrastructure & Locations
+
+- [Infrastructure](https://warnode.cloud/infrastructure): Hardware, network, and WarShield DDoS architecture
+- [Server Locations](https://warnode.cloud/locations): India (Mumbai, Delhi, Hyderabad) and Global (Singapore, Dubai, Frankfurt, Washington DC)
+
+## Company & Support
+
+- [Contact Us](https://warnode.cloud/contact): Sales, technical support, and ticket/Discord channels
+- [Our Team](https://warnode.cloud/team): WarNodes team information
+- [Careers](https://warnode.cloud/careers): Open roles at WarNodes
+
+## Optional
+
+- [Terms of Service](https://warnode.cloud/terms): Service terms and conditions
+- [Privacy Policy](https://warnode.cloud/policy): Privacy and data handling policy
+- [Refund Policy](https://warnode.cloud/refund): Refund eligibility and billing policy

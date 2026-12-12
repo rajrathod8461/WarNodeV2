@@ -296,10 +296,10 @@ export default function PricingSection() {
                       src={image}
                       alt={title}
                       fill
+                      loading="lazy"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 will-change-transform"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      quality={90}
-                      priority={isPopular}
+                      sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 390px"
+                      quality={75}
                     />
 
                     {/* Smooth Ambient and Bottom Fades - Zero Pixel Bleed on Hover */}

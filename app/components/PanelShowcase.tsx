@@ -244,7 +244,7 @@ export default function PanelShowcase() {
                 type="button"
                 onClick={() => setIsAutoPaused((prev) => !prev)}
                 aria-label={effectivePaused ? "Play feature showcase" : "Pause feature showcase"}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 dark:bg-white/[0.06] border border-gray-200 dark:border-white/10 text-[11px] font-medium text-gray-600 dark:text-gray-300"
+                className="inline-flex min-h-7 min-w-7 items-center justify-center gap-1 px-2.5 py-1 rounded-full bg-white/80 dark:bg-white/[0.06] border border-gray-200 dark:border-white/10 text-[11px] font-medium text-gray-600 dark:text-gray-300"
               >
                 {effectivePaused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
               </button>
@@ -416,7 +416,7 @@ export default function PanelShowcase() {
                 >
                   <ChevronUp className="h-4 w-4" />
                 </button>
-                <span className="text-[10px] font-medium text-gray-400 dark:text-gray-500">Scroll for more</span>
+                <span className="text-[10px] font-medium text-gray-600 dark:text-gray-400">Scroll for more</span>
                 <button
                   type="button"
                   onClick={() => scrollListBy(120)}
@@ -460,8 +460,8 @@ export default function PanelShowcase() {
                         alt={active.title}
                         fill
                         className="object-cover object-top"
-                        quality={95}
-                        priority={activeCard === 0}
+                        quality={90}
+                        loading="lazy"
                         sizes="(max-width: 1024px) 100vw, 70vw"
                       />
                     </div>
@@ -471,8 +471,8 @@ export default function PanelShowcase() {
                         alt={active.title}
                         fill
                         className="object-cover object-top"
-                        quality={95}
-                        priority={activeCard === 0}
+                        quality={90}
+                        loading="lazy"
                         sizes="(max-width: 1024px) 100vw, 70vw"
                       />
                     </div>

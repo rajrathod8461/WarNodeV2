@@ -1,13 +1,16 @@
 import type { ReactNode } from "react"
-import PageSeoContent from "../components/seo/PageSeoContent"
-import { buildPageMetadata, pageSeo } from "../lib/seo"
+import { buildBreadcrumbSchema, buildPageMetadata, pageSeo } from "../lib/seo"
 
 export const metadata = buildPageMetadata(pageSeo.team)
 
 export default function TeamLayout({ children }: { children: ReactNode }) {
+  const schema = buildBreadcrumbSchema([{ name: "Our Team", path: "/team" }])
   return (
     <>
-      <PageSeoContent pageKey="team" as="h2" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       {children}
     </>
   )

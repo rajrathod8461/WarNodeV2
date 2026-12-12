@@ -76,7 +76,7 @@ export default function WebHostingPricingSection() {
 
       <div className="relative z-10 mt-16 max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="text-left mb-8"
@@ -86,7 +86,7 @@ export default function WebHostingPricingSection() {
               <div className="inline-flex items-left gap-2 card-primary px-4 py-2 rounded-tl-2xl rounded-br-2xl mb-4 border border-secondary">
                 <span className="icon-text-primary text-sm">{t('webHostingPricing.badge')}</span>
               </div>
-              <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 orbitron-font">
+              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 orbitron-font">
                 {t('webHostingPricing.title').split(" ").slice(0, -1).join(" ")}{" "}
                 <span className="icon-text-primary relative inline-block">
                   {t('webHostingPricing.title').split(" ").slice(-1)[0]}
@@ -94,7 +94,7 @@ export default function WebHostingPricingSection() {
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 1418 125"
                     className="absolute left-0 w-full text-icon-text-primary top-full -mt-1 pointer-events-none"
-                    initial={{ opacity: 0, pathLength: 0 }}
+                    initial={false}
                     animate={{ opacity: 1, pathLength: 1 }}
                     transition={{ duration: 1, delay: 0.5 }}
                   >
@@ -104,7 +104,7 @@ export default function WebHostingPricingSection() {
                     />
                   </motion.svg>
                 </span>
-              </h2>
+              </h1>
               <p className="text-md text-gray-600 max-w-3xl dark:text-gray-300">{t('webHostingPricing.description')}</p>
             </div>
             <CurrencySelector

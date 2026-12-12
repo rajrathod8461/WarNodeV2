@@ -13,7 +13,7 @@ const HEADER_CONFIG = {
     text: "Operating Systems"
   },
   title: "Choose your OS",
-  description: "Select from a wide range of popular operating systems. All images are pre-configured and ready to deploy instantly on your VPS."
+  description: "Select from a wide range of popular operating systems. All images are pre-configured and ready to deploy instantly on your server."
 };
 const OPERATING_SYSTEMS = [
   {

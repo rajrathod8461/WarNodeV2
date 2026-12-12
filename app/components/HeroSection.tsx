@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
+import Link from "next/link"
 import heroConfig from "../config/sections/hero.json"
 import type { HeroConfig } from "../types/hero"
 import uiConfig from "../config/sections/ui.json"
@@ -193,7 +194,7 @@ export default function HeroSection() {
     <motion.div
       className="bg-gray-50 dark:bg-[#0a0b0f] relative overflow-hidden"
       variants={containerVariants}
-      initial="hidden"
+      initial={false}
       animate="visible"
     >
       <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -214,8 +215,8 @@ export default function HeroSection() {
               fetchPriority={currentBannerIndex === 0 ? "high" : "low"}
               className={`object-cover object-center w-full h-full transition-opacity duration-700 ${imagesLoaded.has(currentBannerIndex) ? 'opacity-100' : 'opacity-0'
                 }`}
-              quality={currentBannerIndex === 0 ? 85 : 75}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 100vw"
+              quality={currentBannerIndex === 0 ? 75 : 70}
+              sizes="100vw"
               placeholder="blur"
               blurDataURL={generateBlurDataURL()}
               loading={currentBannerIndex === 0 ? "eager" : "lazy"}
@@ -286,34 +287,19 @@ export default function HeroSection() {
                   variants={itemVariants}
                   className="mb-8"
                 >
-                  <motion.h2
-                    className="text-4xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight orbitron-font"
-                    initial={{ opacity: 0, y: 50 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      type: "spring",
-                      damping: 20,
-                      stiffness: 100,
-                      delay: 0.3,
-                    }}
-                  >
-                    <motion.span
-                      initial={{ opacity: 0, x: -30 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
-                    >
-                      {t('hero.titlePrefix')}
-                    </motion.span>
+                  <h1 className="text-4xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight orbitron-font">
+                    <span>
+                      {t('hero.titlePrefix')}{' '}
+                    </span>
                     <AnimatePresence mode="wait">
                       <motion.span
                         key={currentGame.displayName}
-                        initial={{ opacity: 0, y: 30, rotateX: 90 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0, rotateX: 0 }}
                         exit={{ opacity: 0, y: -30, rotateX: -90 }}
                         transition={{
-                          duration: 1,
+                          duration: 0.6,
                           ease: [0.25, 0.46, 0.45, 0.94],
-                          rotateX: { duration: 0.8 }
                         }}
                         className="block text-secondary"
                         style={{ perspective: "1000px" }}
@@ -324,20 +310,10 @@ export default function HeroSection() {
                         )}
                       </motion.span>
                     </AnimatePresence>
-                  </motion.h2>
-                  <motion.p
-                    className="text-md sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      type: "spring",
-                      damping: 25,
-                      stiffness: 120,
-                      delay: 0.7,
-                    }}
-                  >
+                  </h1>
+                  <p className="text-md sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
                     {t('hero.description')}
-                  </motion.p>
+                  </p>
                 </motion.div>
 
                 <motion.div
@@ -351,18 +327,13 @@ export default function HeroSection() {
                     whileTap="tap"
                     className="relative w-full sm:w-auto"
                   >
-                    <a
+                    <Link
                       href="/games"
                       className="group button-primary text-button-primary px-6 py-3.5 rounded-lg font-bold text-sm sm:text-base transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-sm no-underline shadow-none hover:shadow-none relative w-full sm:w-auto"
                     >
                       <span className="orbitron-font">{t('hero.getStarted')}</span>
-                      <motion.div
-                        animate={{ x: [0, 5, 0] }}
-                        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                      >
-                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                      </motion.div>
-                    </a>
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                    </Link>
                     {uiConfig.christmasTheme.enabled && (
                       <>
                         <Image
@@ -454,7 +425,7 @@ export default function HeroSection() {
                   </motion.svg>
                   <motion.span
                     className="text-gray-600 -mb-4 dark:text-gray-300 text-sm group-hover:icon-text-primary transition-colors"
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={false}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 1.2, duration: 0.6 }}
                   >
@@ -477,18 +448,18 @@ export default function HeroSection() {
                     key={feature.titleKey}
                     custom={feature.index}
                     variants={featureBoxVariants}
-                    initial="hidden"
+                    initial={false}
                     animate="visible"
                     whileHover="hover"
                     className="bg-white/20 dark:bg-white/5 backdrop-blur-sm border border-primary rounded-md hover:border-secondary hover:hover-gradient group transition-all duration-300 relative"
                   >
                     <div className="flex justify-between items-start">
                       <div className="flex-1 p-4">
-                        <motion.h3
+                        <motion.h2
                           className="text-lg font-semibold text-gray-900 dark:text-white mb-1 group-hover:text-icon-text-primary transition-colors"
                         >
                           {t(`hero.${feature.titleKey}`)}
-                        </motion.h3>
+                        </motion.h2>
                         <p className="text-gray-700 dark:text-gray-300 text-sm leading-tight group-hover:text-gray-900 dark:group-hover:text-white transition-colors">{t(`hero.${feature.descKey}`)}</p>
                       </div>
                       <div className="w-12 h-12 border-l border-b border-primary rounded-tr-lg flex items-center justify-center flex-shrink-0">
@@ -517,21 +488,22 @@ export default function HeroSection() {
             </div>
             <motion.div
               className="mt-16 md:mt-24 overflow-hidden relative h-16 sm:h-20 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
-              initial={{ opacity: 0, y: 50 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.5, duration: 0.8 }}
             >
               <div
                 className="flex w-max gap-24 pr-24 whitespace-nowrap animate-scroll will-change-transform items-center"
               >
-                {[...partners, ...partners, ...partners, ...partners].map((partner, index) => (
+                {[...partners, ...partners].map((partner, index) => (
                   <div
                     key={`${partner.name}-${index}`}
+                    aria-hidden={index >= partners.length ? "true" : undefined}
                     className="flex-shrink-0 w-[160px] flex items-center justify-center hover:scale-110 transition-transform duration-300"
                   >
                     <Image
                       src={partner.src}
-                      alt={`${partner.name} - Our trusted partner`}
+                      alt={index >= partners.length ? "" : `${partner.name} - Our trusted partner`}
                       width={160}
                       height={64}
                       style={{ width: "auto" }}

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import ServiceOverviewSection from '../components/seo/ServiceOverviewSection'
 
 const SPECS = [
   {
@@ -257,6 +258,7 @@ export default function InfrastructurePage() {
           ))}
         </motion.div>
       </section>
+      <ServiceOverviewSection pageKey="infrastructure" />
       </main>
 
       <Footer />

@@ -1,14 +1,17 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import HeroSection from "../HeroSection"
 import FeaturesSection from "../FeaturesSection"
-import PanelShowcase from "../PanelShowcase"
-import LocationsSection from "../LocationsSection"
-import WallOfLove from "../WallOfLove"
-import FAQSection from "../FAQSection"
 import PricingSection from "../PricingSection"
-import Footer from "../Footer"
 import Navbar from "../Navbar"
+import ServiceOverviewSection from "../seo/ServiceOverviewSection"
+import Footer from "../Footer"
+
+const LocationsSection = dynamic(() => import("../LocationsSection"), { ssr: true })
+const PanelShowcase = dynamic(() => import("../PanelShowcase"), { ssr: true })
+const WallOfLove = dynamic(() => import("../WallOfLove"), { ssr: true })
+const FAQSection = dynamic(() => import("../FAQSection"), { ssr: true })
 
 export default function HomePageClient() {
   return (
@@ -21,6 +24,7 @@ export default function HomePageClient() {
       <PanelShowcase />
       <WallOfLove />
       <FAQSection />
+      <ServiceOverviewSection pageKey="home" />
       <Footer />
     </div>
   )

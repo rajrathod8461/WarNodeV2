@@ -18,9 +18,9 @@ const nextConfig: NextConfig = {
       { source: "/refund-policy", destination: "/refund", permanent: true },
       { source: "/webhosting", destination: "/web-hosting", permanent: true },
       { source: "/discord", destination: "/discord-bot", permanent: true },
-      { source: "/minecraft", destination: "/games?game=minecraft&location=mumbai&plan=intel", permanent: true },
-      { source: "/minecraft-hosting", destination: "/games?game=minecraft&location=mumbai&plan=intel", permanent: true },
-      { source: "/hytale", destination: "/games?game=hytale", permanent: true },
+      { source: "/minecraft", destination: "/games/minecraft", permanent: true },
+      { source: "/minecraft-hosting", destination: "/games/minecraft", permanent: true },
+      { source: "/hytale", destination: "/games/hytale", permanent: true },
       { source: "/updates", destination: "https://updates.warnode.cloud", permanent: false },
       { source: "/announcements", destination: "https://updates.warnode.cloud", permanent: false },
     ]
@@ -34,6 +34,10 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 7,
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+    localPatterns: [
+      { pathname: "/meta/**" },
+      { pathname: "/**", search: "" },
+    ],
     remotePatterns: [
       {
         protocol: "https",

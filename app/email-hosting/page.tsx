@@ -1,6 +1,7 @@
 import EmailPricingSection from '../components/email/EmailPricingSection'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
+import ServiceOverviewSection from '../components/seo/ServiceOverviewSection'
 
 export default function EmailHostingPage() {
   return (
@@ -8,6 +9,7 @@ export default function EmailHostingPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <EmailPricingSection />
+        <ServiceOverviewSection pageKey="emailHosting" />
       </main>
       <Footer />
     </div>

@@ -13,98 +13,156 @@ export const pageSeo = {
     title: siteMetadata.title,
     description: siteMetadata.description,
     path: "/",
+    body: "WarNodes provides KVM virtual private servers, bare-metal dedicated servers, LiteSpeed web hosting, managed databases, business email, and low-latency game server hosting across Mumbai, Delhi, Hyderabad, Singapore, Dubai, Frankfurt, and Washington DC. Powered by high-clock AMD EPYC and Intel Xeon CPUs with Gen4 NVMe storage, every deployment includes instant provisioning within 60 seconds, network-level WarShield DDoS mitigation, and transparent INR, USD, and EUR billing via UPI, cards, net banking, and cryptocurrency. Gamers run Minecraft, Counter-Strike 2, Rust, Palworld, FiveM, and Hytale with 1-click modpack installers and sub-20ms domestic latency, while developers scale Linux or Windows VMs, PostgreSQL/MySQL/MongoDB/Redis databases, and always-on Discord bot runtimes through one unified control portal and 24/7 Discord and ticket support.",
   },
   vps: {
     title: "VPS Hosting – AMD EPYC & Intel Xeon",
     description:
-      "High-performance AMD EPYC and Intel Xeon VPS servers with NVMe storage, full root access and enterprise-grade reliability across India and Singapore.",
-    body: "Deploy Linux or Windows VPS instances in Mumbai, Hyderabad, Delhi or Singapore with unmetered bandwidth options, multiple OS images, and WarShield protection included on every node.",
+      "High-performance AMD EPYC and Intel Xeon VPS servers with Gen4 NVMe storage, full root access, and reliable uptime across India and Singapore.",
+    body: "WarNodes delivers KVM Type-1 virtual private servers powered by AMD EPYC and Intel Xeon processors with Gen4 NVMe storage across Mumbai, Delhi, Hyderabad, Singapore, and Frankfurt starting at ₹90/month. Each VPS includes full root SSH or RDP access, automated Linux and Windows OS templates (Ubuntu, Debian, AlmaLinux, Rocky Linux, Windows Server), unmetered transfer tiers, and network-level WarShield DDoS protection. Engineering teams and startups rely on WarNodes India VPS nodes for sub-30ms domestic latency across major Indian ISPs, predictable compute isolation without noisy-neighbor throttling, and instant UPI, card, or crypto billing through portal.warnode.cloud—supporting Docker containers, CI/CD runners, self-hosted APIs, and custom game relays with zero downtime upgrades.",
     path: "/vps",
   },
   webHosting: {
     title: "Web Hosting – LiteSpeed NVMe Hosting",
     description:
-      "Fast NVMe-powered web hosting with LiteSpeed, free SSL, one-click applications and optimized performance for businesses and developers.",
-    body: "Host WordPress, Laravel, Node.js and static sites on LiteSpeed with free SSL certificates, daily backups, and a control panel built for speed.",
+      "Fast NVMe-powered web hosting with LiteSpeed, free SSL certificates, daily backups, one-click apps, and optimized performance for Indian developers.",
+    body: "WarNodes LiteSpeed NVMe web hosting combines PCIe Gen4 SSD storage, free Let's Encrypt SSL certificates, automated daily backups, and one-click installers for WordPress, Laravel, PHP, Node.js, and static websites starting from ₹30/month (plus a free starter Coal tier). HTTP/3 QUIC support and server-level LiteSpeed caching minimize TTFB for Indian and global visitors, while integrated malware scanning, Webmail accounts, and one-click staging keep production sites resilient. Developers manage DNS records, cron jobs, PHP versions, and databases from a streamlined hosting control panel with UPI and INR billing, free migrations via ticket support, and 99.9% uptime SLA targets.",
     path: "/web-hosting",
   },
   games: {
-    title: "Game Server Hosting India – Minecraft, Rust, FiveM, CS2, Palworld",
+    title: "Game Server Hosting India – Minecraft, Rust & CS2",
     description:
-      "Ultra-low latency game server hosting in India with instant setup, Pterodactyl panel, modpack installers, NVMe SSDs, and WarShield DDoS protection for Minecraft, Rust, Palworld, FiveM, Counter-Strike 2, and Hytale.",
-    body: "Order Minecraft, Rust, Palworld, FiveM, CS2 or Hytale servers with instant deployment, modpack support, plugin installers, live console access, and sub-15ms low-latency routes across India.",
+      "Low-latency game server hosting in India & Singapore for Minecraft, Rust, Palworld, FiveM, CS2, and Hytale with instant setup, NVMe SSDs, and DDoS defense.",
+    body: "WarNodes provides instant-provisioned game server hosting across Mumbai, Delhi, and Singapore on high-frequency Intel Xeon and AMD EPYC hardware with Gen4 NVMe SSDs and always-on WarShield DDoS mitigation. Players deploy dedicated servers for Minecraft (Java and Bedrock crossplay via GeyserMC), Counter-Strike 2, Rust, Palworld, GTA V FiveM, and Hytale within 60 seconds using our customized Pterodactyl control panel. Every plan features a free warnode.cloud subdomain, 1-click CurseForge/Modrinth modpack and Oxide/SourceMod installers, full SFTP and web file manager access, automated off-site backups, free managed MySQL databases for plugins, and responsive 24/7 Discord and ticket support with UPI billing.",
     path: "/games",
   },
   minecraft: {
-    title: "Best Minecraft Server Hosting India – Intel & AMD EPYC from ₹35/GB",
+    title: "Minecraft Server Hosting India – From ₹35/GB",
     description:
-      "High-performance Minecraft server hosting in India (Mumbai & Delhi) from ₹35/GB (₹59/mo). Free WarShield DDoS protection, Pterodactyl panel, 1-click modpacks, instant setup & 99.9% uptime.",
-    body: "Deploy high-performance Minecraft Java and Bedrock servers powered by AMD EPYC and Intel Xeon processors with Gen4 NVMe storage. Full support for Paper, Purpur, Spigot, Forge, Fabric, and Geyser crossplay with sub-15ms latency across India.",
-    path: "/games?game=minecraft&location=mumbai&plan=intel",
+      "High-performance Minecraft hosting in Mumbai & Delhi from ₹35/GB (₹59/mo) with Pterodactyl panel, 1-click modpacks, Gen4 NVMe, and WarShield DDoS defense.",
+    body: "WarNodes Minecraft server hosting in Mumbai and Delhi starts at ₹59/month for 2 GB RAM (approx. ₹35/GB on higher tiers) with direct ISP peering delivering 5–20ms ping across India. Every server runs on Intel Xeon or AMD EPYC processors with Gen4 NVMe storage and supports Paper, Purpur, Spigot, Vanilla, Forge, Fabric, NeoForge, Velocity, and GeyserMC Java/Bedrock crossplay out of the box. Manage 1-click CurseForge and Modrinth modpacks, schedule automated backups, create a free warnode.cloud subdomain, and connect LuckPerms or CoreProtect to your included MySQL database via our Pterodactyl panel—backed by WarShield L4/L7 Minecraft protocol protection and 24-hour refund eligibility.",
+    path: "/games/minecraft",
+  },
+  cs2: {
+    title: "CS2 Server Hosting India – Low Ping ₹179/mo",
+    description:
+      "Low-ping Counter-Strike 2 hosting in India & Singapore from ₹179/mo with high-clock CPUs, SourceMod, Workshop maps, and WarShield DDoS protection.",
+    body: "WarNodes Counter-Strike 2 server hosting delivers consistent sub-tick performance and low domestic ping across Mumbai, Delhi, and Singapore starting at ₹179/month. Built on high single-core clock processors and Gen4 NVMe drives, our CS2 nodes prevent var/sv spikes during 5v5 scrims, Retakes, Surf, KZ, and 64-slot community matches. Each deployment includes full CounterStrikeSharp, Metamod:Source, and Steam Workshop map collection support, streamlined GSLT token configuration, fast SFTP access, automated backups, and UDP-aware WarShield DDoS scrubbing so competitive matches and public hubs stay responsive under flood attempts.",
+    path: "/games/cs2",
+  },
+  rust: {
+    title: "Rust Server Hosting India – Wipe Manager ₹399/mo",
+    description:
+      "High-FPS Rust server hosting in India from ₹399/mo with automated wipe scheduling, 1-click Oxide/uMod plugins, Gen4 NVMe storage, and WarShield DDoS defense.",
+    body: "WarNodes Rust server hosting provides high single-thread compute and Gen4 NVMe asset streaming across India and Singapore starting at ₹399/month. Map generation, high entity counts, and Oxide/uMod or Carbon plugin workloads stay smooth without rubber-banding, while our integrated Pterodactyl panel streamlines map seed selection, custom map URLs, automated monthly/bi-weekly wipe schedules, RCON management, and scheduled restarts. Every Rust plan includes free WarShield L4/L7 UDP attack filtering, instant 60-second deployment after UPI or card checkout, automated off-site backups, and expert ticket support for wipe-day optimization.",
+    path: "/games/rust",
+  },
+  palworld: {
+    title: "Palworld Server Hosting India – Dedicated ₹299/mo",
+    description:
+      "Dedicated Palworld hosting in India from ₹299/mo with 8 GB to 48 GB RAM tiers, automated world saves, 1-click backups, and WarShield DDoS protection.",
+    body: "WarNodes Palworld server hosting starts at ₹299/month and scales cleanly from 8 GB to 48 GB RAM tiers built specifically for Palworld's memory and base-simulation demands. Hosted in Mumbai, Delhi, Hyderabad, and Singapore with Gen4 NVMe drives, our nodes keep multiplayer co-op and dedicated guild worlds online 24/7 without host-PC battery drain or disconnects. Configure PalWorldSettings.ini visually, enable automated scheduled backups and restarts to prevent save corruption, invite friends with a clean server address, and stay protected behind WarShield DDoS mitigation with instant deployment and UPI checkout.",
+    path: "/games/palworld",
+  },
+  fivem: {
+    title: "FiveM Server Hosting India – txAdmin ₹149/mo",
+    description:
+      "GTA V FiveM roleplay hosting in India from ₹149/mo with pre-installed txAdmin panel, free MySQL database, custom frameworks, and WarShield DDoS protection.",
+    body: "WarNodes FiveM server hosting in India starts at ₹149/month with pre-installed txAdmin management, OneSync compatibility, Cfx.re artifact switching, and a free managed MySQL database for ESX, QBCore, Qbox, or custom RP frameworks. High-frequency processors and Gen4 NVMe SSDs keep heavy MLO interiors, custom vehicles, and player inventories fast across Indian ISPs. Every FiveM instance deploys automatically in under 60 seconds with full SFTP access, real-time console monitoring, automated database backups, and network-level WarShield protection tailored to absorb UDP connection floods.",
+    path: "/games/fivem",
+  },
+  hytale: {
+    title: "Hytale Server Hosting India – From ₹160/mo",
+    description:
+      "Dedicated Hytale server hosting across India and Singapore from ₹160/mo with Gen4 NVMe storage, instant provisioning, automated backups, and DDoS defense.",
+    body: "WarNodes Hytale server hosting offers dedicated compute in India and Singapore starting at ₹160/month with instant provisioning, Gen4 NVMe storage, high single-core clock speeds, and WarShield DDoS mitigation. Server owners manage world saves, custom mods, console logs, and user permissions from our unified web control panel without manual SSH setup, backed by automated off-site backups, instant INR/UPI billing, and upgradable RAM and CPU tiers as communities grow.",
+    path: "/games/hytale",
   },
   discordBot: {
-    title: "Discord Bot Hosting – 24/7 Uptime",
+    title: "Discord Bot Hosting India – 24/7 Uptime ₹15/mo",
     description:
-      "Keep your Discord bots online 24/7 with reliable uptime, powerful resources, multi-language support and easy deployment.",
-    body: "Run Node.js, Python, Java, Go, Rust and other bot stacks with always-on uptime, DDoS protection, and easy deployment through the WarNodes panel.",
+      "Keep Discord bots online 24/7 from ₹15/mo on Gen4 NVMe storage with Node.js, Python, Java, and Go runtime support, automated restarts, and DDoS protection.",
+    body: "WarNodes Discord bot hosting starts at ₹15/month with always-on 24/7 uptime, Gen4 NVMe SSDs, and pre-configured runtimes for Node.js, Python, Java, Go, Rust, Deno, and TypeScript. Deploy moderation, music, ticket, or economy bots straight from Git repositories or via SFTP upload without renting a full VPS, using live console inspection, automated crash restarts, and complimentary database add-on options. All bot instances sit behind network-level DDoS protection and integrate cleanly with WarNodes MySQL, PostgreSQL, MongoDB, or Redis hosting.",
     path: "/discord-bot",
   },
   databaseHosting: {
-    title: "Database Hosting India – Managed MySQL, PostgreSQL, MongoDB, Redis",
+    title: "Managed Database Hosting India – MySQL & Redis",
     description:
-      "Deploy managed and standalone databases with Gen4 NVMe storage, ultra-low latency, automated backups, and 24/7 uptime across India.",
-    body: "Host MariaDB, MySQL, PostgreSQL, MongoDB, Redis, Valkey, SQLite, Memcached, CouchDB, Cassandra, ClickHouse, Elasticsearch, InfluxDB, Neo4j, RabbitMQ, and KeyDB with instant deployment and DDoS protection.",
+      "Deploy managed MySQL, PostgreSQL, MongoDB, and Redis on Gen4 NVMe storage from ₹39/mo with automated backups, unmetered traffic, and 99.9% uptime.",
+    body: "WarNodes managed database hosting starts at ₹39/month across MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Valkey, SQLite, Memcached, CouchDB, Cassandra, ClickHouse, Elasticsearch, InfluxDB, Neo4j, RabbitMQ, and KeyDB. Running on Gen4 NVMe RAID arrays with unmetered internal/external bandwidth options and network-level DDoS filtering, each standalone database instance connects securely to Minecraft networks (LuckPerms, CoreProtect), FiveM RP backends, web apps, and Discord bots with sub-millisecond in-region latency and automated off-site snapshot backups.",
     path: "/database-hosting",
   },
   emailHosting: {
-    title: "Business Email Hosting India – Custom Domain & Webmail",
+    title: "Business Email Hosting India – Custom Domain",
     description:
-      "Professional business email hosting with custom domain branding, Webmail, spam filtering, SSL/TLS encryption, and 99.9% uptime starting at ₹39/mo.",
-    body: "Create secure business email addresses with custom domain branding. Unlimited email forwarders, responsive webmail access, DKIM/SPF/DMARC authentication, and seamless compatibility with Outlook, Apple Mail, and mobile devices.",
+      "Custom domain business email hosting from ₹39/mo with Roundcube webmail, IMAP/SMTP/POP3, SpamAssassin/ClamAV filtering, and SSL/TLS encryption.",
+    body: "WarNodes business email hosting starts at ₹39/month so startups, agencies, and game networks can run branded mailboxes on their own custom domain without per-seat enterprise overhead. Every tier supports responsive Roundcube webmail alongside standard IMAP, SMTP, and POP3 access for Outlook, Apple Mail, Gmail, and mobile apps, protected by SSL/TLS encryption, SpamAssassin and ClamAV filtering, plus guided SPF, DKIM, and DMARC DNS authentication for strong inbox deliverability.",
     path: "/email-hosting",
   },
   warShield: {
-    title: "WarShield DDoS Protection",
+    title: "WarShield DDoS Proxy for Minecraft & Games",
     description:
-      "Advanced network-level DDoS protection engineered to keep Minecraft and game services secure, stable and online across India and Singapore.",
-    body: "Protect Minecraft, game servers and proxy workloads with multi-layer scrubbing, origin IP concealment, and Minecraft-aware protocol filtering.",
+      "Shield Minecraft and game servers in Mumbai and Singapore from L4/L7 floods with origin IP concealment, deep packet inspection, and proxies from ₹299/mo.",
+    body: "WarShield is WarNodes' dedicated DDoS proxy service engineered for Minecraft networks, BungeeCord/Velocity proxies, and standalone game servers starting at ₹299/month in Mumbai and Singapore. By sitting in front of your backend infrastructure, WarShield conceals your real origin IP behind hardened edge nodes with multi-layer L3/L4/L7 scrubbing, deep packet inspection for invalid Minecraft handshakes, TCP SYN/UDP amplification filtering, and rate limiting. Teams can keep their existing dedicated or home-hosted backend IP private while routing players through low-latency Indian and Singapore POPs.",
     path: "/ddos",
   },
   contact: {
-    title: "Contact WarNodes – Sales & Support",
+    title: "Contact Sales & 24/7 Support",
     description:
-      "Get assistance from the WarNodes team for sales, technical support, custom solutions and enterprise hosting requirements.",
-    body: "Reach WarNodes through tickets, email, or Discord for billing questions, migrations, custom hardware, and enterprise hosting plans.",
+      "Reach sales and technical support via client tickets, Discord, or email for server migrations, billing help, and custom enterprise hosting quotes.",
+    body: "Contact WarNodes sales and technical support through client portal tickets, official Discord community channels, or business email for free server migrations, billing assistance, custom bare-metal hardware quotes, and 24/7 operational support.",
     path: "/contact",
   },
   team: {
-    title: "Our Team",
+    title: "Leadership & Engineering Team",
     description:
-      "Meet the WarNodes team behind India's smoothest hosting experience — infrastructure, support and customer success.",
+      "Meet the leadership, infrastructure engineers, and community support team operating cloud, VPS, and game hosting across India and global edge nodes.",
     path: "/team",
   },
-  dedicated: {
-    title: "Dedicated Servers Frankfurt, Germany – Intel Xeon Bare Metal",
+  locations: {
+    title: "Global Server Locations & Network Latency",
     description:
-      "Enterprise bare-metal dedicated servers hosted in Frankfurt, Germany. Intel Xeon E5 & Gold processors, DDR4 RAM, 1Gbit unmetered bandwidth, IPMI root access, and enterprise DDoS protection.",
-    body: "Deploy high-performance dedicated servers located in Frankfurt, Germany (Tier-3 Datacenter). Powered by Intel Xeon processors with up to 64GB DDR4 RAM, unmetered 1Gbit connectivity, IPMI/KVM access, and WarShield protection for maximum European & global reach.",
+      "Check server locations and ping across Mumbai, Delhi, Hyderabad, Singapore, Dubai, Frankfurt, and Washington DC with BGP-peered low-latency routing.",
+    body: "WarNodes operates active low-latency server infrastructure across seven global locations in India (Mumbai 5–20ms, Delhi 10–25ms, Hyderabad 15–30ms), Asia-Pacific (Singapore 35–55ms), the Middle East (Dubai 40–70ms), Europe (Frankfurt 120–160ms), and North America (Washington DC 180–220ms), with Kolkata launching soon. Multi-homed BGP peering with tier-1 carriers and major Indian ISPs ensures predictable packet delivery and consistent routing for game communities, SaaS APIs, and latency-sensitive workloads worldwide.",
+    path: "/locations",
+  },
+  infrastructure: {
+    title: "Cloud Infrastructure & Bare-Metal Hardware",
+    description:
+      "Explore bare-metal compute specs including AMD EPYC and Intel Xeon CPUs up to 4.9 GHz, Gen4 NVMe RAID storage, KVM Type-1 isolation, and live latency.",
+    body: "WarNodes builds its cloud and game hosting fabric on dedicated Intel Xeon and AMD EPYC bare-metal servers featuring up to 4.9 GHz clock speeds, enterprise ECC memory, PCIe Gen4 NVMe RAID 10 storage arrays, and KVM Type-1 hardware virtualization. Dual-homed fiber uplinks, automated OS templates, and continuous hardware telemetry across Mumbai, Delhi, Hyderabad, Singapore, Dubai, Frankfurt, and Washington DC deliver high IOPS and 99.9% uptime targets without noisy-neighbor virtualization bottlenecks.",
+    path: "/infrastructure",
+  },
+  careers: {
+    title: "Careers – Remote Infrastructure & Dev Roles",
+    description:
+      "Join our team remotely across Linux systems engineering, L2/L3 support, full-stack web dev, and partnerships with monthly cloud lab credits.",
+    body: "Work remotely with the WarNodes engineering and support team building low-latency cloud, VPS, and game hosting infrastructure across Linux administration, L2/L3 customer operations, full-stack Next.js tooling, and partner growth.",
+    path: "/careers",
+  },
+  dedicated: {
+    title: "Frankfurt Bare-Metal Dedicated Servers",
+    description:
+      "Rent Intel Xeon E5 & Gold bare-metal servers in Frankfurt with 32–256 GB DDR4 RAM, 1 Gbit unmetered uplink, full IPMI/KVM root access, and DDoS protection.",
+    body: "WarNodes delivers dedicated bare-metal servers in Frankfurt, Germany starting at ₹6,699/month powered by Intel Xeon E5 and Xeon Gold processors with 32 GB to 256 GB DDR4 ECC RAM, NVMe/SATA storage options, 1 Gbit unmetered bandwidth, full IPMI/KVM over IP root access, and integrated L4/L7 DDoS protection. Built for European game clusters, enterprise virtualization hosts, high-throughput proxies, and latency-sensitive compute workloads, every Frankfurt server includes isolated single-tenant hardware without noisy neighbors, instant OS reinstallation, and 24/7 remote hands support.",
     path: "/dedicated",
   },
   terms: {
-    title: "Terms of Service",
+    title: "Terms of Service & Acceptable Use",
     description:
-      "WarNodes terms of service, acceptable use and hosting agreement for all WarNodes services.",
+      "Read the Terms of Service, Acceptable Use Policy, 99.9% SLA commitments, billing rules, and governing terms across all cloud and game hosting services.",
     path: "/terms",
   },
   policy: {
-    title: "Privacy Policy",
+    title: "Privacy Policy (DPDP Act 2023)",
     description:
-      "How WarNodes collects, uses and protects your personal data across hosting and billing services.",
+      "Learn how our cloud hosting platform collects, encrypts, and protects personal data under India's DPDP Act 2023, plus your privacy rights and controls.",
     path: "/policy",
   },
   refund: {
-    title: "Refund Policy",
-    description: "WarNodes refund policy, guarantee terms and billing dispute process.",
+    title: "24-Hour Refund & Cancellation Policy",
+    description:
+      "Review our 24-hour money-back guarantee for eligible first-time hosting orders, original-method refund timelines, and self-service cancellation terms.",
     path: "/refund",
   },
 } as const satisfies Record<string, PageSeo>
@@ -146,14 +204,16 @@ export const internalServiceLinks = [
   { href: "/email-hosting", label: "Business Email Hosting" },
   { href: "/web-hosting", label: "Web Hosting" },
   { href: "/games", label: "Game Server Hosting" },
-  { href: "/games?game=minecraft&location=mumbai&plan=intel", label: "Minecraft Hosting" },
-  { href: "/games?game=rust", label: "Rust Hosting" },
-  { href: "/games?game=palworld", label: "Palworld Hosting" },
-  { href: "/games?game=fivem", label: "FiveM Hosting" },
-  { href: "/games?game=cs2", label: "Counter-Strike 2 Hosting" },
-  { href: "/games?game=hytale", label: "Hytale Hosting" },
+  { href: "/games/minecraft", label: "Minecraft Hosting" },
+  { href: "/games/rust", label: "Rust Hosting" },
+  { href: "/games/palworld", label: "Palworld Hosting" },
+  { href: "/games/fivem", label: "FiveM Hosting" },
+  { href: "/games/cs2", label: "Counter-Strike 2 Hosting" },
+  { href: "/games/hytale", label: "Hytale Hosting" },
   { href: "/discord-bot", label: "Discord Bot Hosting" },
   { href: "/ddos", label: "WarShield DDoS Protection" },
+  { href: "/locations", label: "Server Locations" },
+  { href: "/infrastructure", label: "Infrastructure" },
   { href: "/contact", label: "Contact Us" },
 ] as const
 
@@ -203,14 +263,14 @@ export const serviceListSchema = [
   { name: "Business Email Hosting", url: `${siteMetadata.url}/email-hosting` },
   { name: "Web Hosting", url: `${siteMetadata.url}/web-hosting` },
   { name: "Game Server Hosting", url: `${siteMetadata.url}/games` },
-  { name: "Minecraft Hosting", url: `${siteMetadata.url}/games?game=minecraft&location=mumbai&plan=intel` },
-  { name: "Rust Hosting", url: `${siteMetadata.url}/games?game=rust` },
-  { name: "Palworld Hosting", url: `${siteMetadata.url}/games?game=palworld` },
-  { name: "FiveM Hosting", url: `${siteMetadata.url}/games?game=fivem` },
-  { name: "Counter-Strike 2 Hosting", url: `${siteMetadata.url}/games?game=cs2` },
+  { name: "Minecraft Hosting", url: `${siteMetadata.url}/games/minecraft` },
+  { name: "Rust Hosting", url: `${siteMetadata.url}/games/rust` },
+  { name: "Palworld Hosting", url: `${siteMetadata.url}/games/palworld` },
+  { name: "FiveM Hosting", url: `${siteMetadata.url}/games/fivem` },
+  { name: "Counter-Strike 2 Hosting", url: `${siteMetadata.url}/games/cs2` },
+  { name: "Hytale Hosting", url: `${siteMetadata.url}/games/hytale` },
   { name: "Discord Bot Hosting", url: `${siteMetadata.url}/discord-bot` },
   { name: "WarShield DDoS Protection", url: `${siteMetadata.url}/ddos` },
-  { name: "Contact Us", url: `${siteMetadata.url}/contact` },
 ]
 
 export const minecraftFaqs = [
@@ -290,6 +350,67 @@ export const minecraftFaqs = [
       "We accept all major Indian and international payment options: UPI (Google Pay, PhonePe, Paytm, BHIM), Debit/Credit Cards, NetBanking, and Crypto.",
   },
 ] as const
+
+export function buildBreadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteMetadata.url },
+      ...items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 2,
+        name: item.name,
+        item: `${siteMetadata.url}${item.path}`,
+      })),
+    ],
+  }
+}
+
+export function buildServicePageSchemas(opts: {
+  path: string
+  name: string
+  serviceType: string
+  description: string
+  breadcrumbName: string
+  areaServed: string[]
+  lowPrice: number
+  highPrice: number
+  offerCount: number
+  currency?: string
+}) {
+  const url = `${siteMetadata.url}${opts.path}`
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: opts.name,
+        serviceType: opts.serviceType,
+        url,
+        description: opts.description,
+        provider: { "@id": `${siteMetadata.url}/#organization` },
+        areaServed: opts.areaServed.map((name) => ({ "@type": "Place", name })),
+        termsOfService: `${siteMetadata.url}/terms`,
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: opts.currency ?? "INR",
+          lowPrice: String(opts.lowPrice),
+          highPrice: String(opts.highPrice),
+          offerCount: opts.offerCount,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteMetadata.url },
+          { "@type": "ListItem", position: 2, name: opts.breadcrumbName, item: url },
+        ],
+      },
+    ],
+  }
+}
 
 export function buildMinecraftProductSchema() {
   return {

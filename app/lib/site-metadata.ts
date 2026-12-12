@@ -1,14 +1,14 @@
 const SITE_URL = "https://warnode.cloud"
 
 const PROFESSIONAL_DESCRIPTION =
-  "India's premier cloud hosting for developers and gamers. High-performance VPS, Dedicated & VDS servers, Game servers (Minecraft, Rust, Palworld, CS2, FiveM), Managed Databases, Web & Business Email Hosting with WarShield DDoS protection."
+  "High-performance Minecraft, game server, VPS, dedicated, and web hosting across India, Singapore, and Frankfurt with Gen4 NVMe and WarShield DDoS protection."
 
 export const siteMetadata = {
   url: SITE_URL,
   name: "WarNodes",
-  title: "WarNodes – India's Smoothest Hosting Experience",
-  ogTitle: "WarNodes – India's Smoothest Hosting Experience",
-  siteName: "WarNodes – India's Smoothest Hosting Experience",
+  title: "WarNodes – Game, VPS & Cloud Hosting in India",
+  ogTitle: "WarNodes – Game, VPS & Cloud Hosting in India",
+  siteName: "WarNodes – Game, VPS & Cloud Hosting in India",
   description: PROFESSIONAL_DESCRIPTION,
   ogDescription: PROFESSIONAL_DESCRIPTION,
   themeColor: "#137fec",

@@ -58,7 +58,7 @@ export default function FeaturesSection() {
   const performanceSpecs = [
     "Enterprise Intel Xeon & AMD EPYC CPUs",
     "Gen4 NVMe SSD storage for instant read/write",
-    "DDR5 ECC RAM for maximum stability",
+    "Enterprise ECC RAM & Gen4 NVMe stability",
     "Optimized for large modpacks & plugins",
   ];
 
@@ -190,7 +190,8 @@ export default function FeaturesSection() {
               src="/world-map-2.png"
               alt="World map with server locations"
               fill
-              sizes="(max-width: 640px) 75vw, 50vw"
+              loading="lazy"
+              sizes="(max-width: 640px) 280px, 480px"
               className="object-contain object-right"
             />
           </motion.div>

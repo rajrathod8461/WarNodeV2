@@ -143,7 +143,7 @@ export default function DatabaseUpsellBanner() {
 
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-8 leading-relaxed max-w-md">
               Add a fully managed database to any plan — deployed alongside your server in seconds. Starting at{' '}
-              <span className="font-bold text-gray-900 dark:text-white">Rs. 49/mo</span>.
+              <span className="font-bold text-gray-900 dark:text-white">₹39/mo</span>.
             </p>
 
             <div className="flex flex-wrap gap-2 mb-8">

@@ -5,6 +5,7 @@ import Footer from "../components/Footer"
 import Navbar from "../components/Navbar";
 import LocationsSection from '../components/LocationsSection';
 import DatabaseUpsellBanner from '../components/DatabaseUpsellBanner';
+import ServiceOverviewSection from '../components/seo/ServiceOverviewSection';
 
 export default function WebHostingPage() {
   return (
@@ -16,6 +17,7 @@ export default function WebHostingPage() {
         <DatabaseUpsellBanner />
         <FeaturesSection />
         <LocationsSection />
+        <ServiceOverviewSection pageKey="webHosting" />
       </main>
       <Footer />
     </div>

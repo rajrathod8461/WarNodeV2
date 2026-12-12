@@ -285,7 +285,7 @@ const Navbar: React.FC = () => {
             {gamesList.map((game: any) => (
               <Link
                 key={game.id}
-                href={`/games?game=${game.id}&location=mumbai&plan=intel`}
+                href={`/games/${game.id}`}
                 className="relative flex items-center justify-between p-3.5 rounded-xl border border-gray-200/80 dark:border-white/10 overflow-hidden group/card hover:border-blue-500/60 dark:hover:border-blue-400/60 hover:shadow-[0_0_24px_rgba(59,130,246,0.22)] transition-all duration-300 min-h-[96px] bg-gray-50 dark:bg-black/30"
                 aria-label={`${game.name} game server hosting`}
                 prefetch={true}
@@ -456,11 +456,24 @@ const Navbar: React.FC = () => {
     const translatedName = getTranslatedNavName(item.name);
 
     if (item.hasDropdown) {
+      const dropdownId = `desktop-dropdown-${item.name.toLowerCase().replace(/\s+/g, '-')}`;
       return (
-        <div key={item.name} className="relative group desktop-dropdown-container">
+        <div
+          key={item.name}
+          className="relative group desktop-dropdown-container"
+          onMouseEnter={() => setActiveDesktopDropdown(item.name)}
+          onMouseLeave={() => setActiveDesktopDropdown((prev) => (prev === item.name ? null : prev))}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              setActiveDesktopDropdown((prev) => (prev === item.name ? null : prev));
+            }
+          }}
+        >
           <Link
             href={item.href}
             aria-expanded={activeDesktopDropdown === item.name}
+            aria-controls={dropdownId}
+            aria-current={isActive ? "page" : undefined}
             onClick={(e) => {
               const isTouchDevice = (typeof window !== 'undefined') && (('ontouchstart' in window) || (navigator.maxTouchPoints > 0));
               if (isTouchDevice) {
@@ -473,9 +486,16 @@ const Navbar: React.FC = () => {
                 }
               } else if (item.href === '#') {
                 e.preventDefault();
+                setActiveDesktopDropdown((prev) => (prev === item.name ? null : item.name));
               }
             }}
-            className={`px-4 py-6 text-sm font-medium relative text-gray-700 dark:text-slate-200 hover:text-icon-text-primary dark:hover:text-icon-text-primary transition-colors flex items-center gap-1.5
+            onKeyDown={(e) => {
+              if (e.key === ' ' && item.href === '#') {
+                e.preventDefault();
+                setActiveDesktopDropdown((prev) => (prev === item.name ? null : item.name));
+              }
+            }}
+            className={`px-3 xl:px-4 py-6 text-sm font-medium relative whitespace-nowrap text-gray-700 dark:text-slate-200 hover:text-icon-text-primary dark:hover:text-icon-text-primary transition-colors flex items-center gap-1.5
             after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-button-bg dark:after:bg-button-bg after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-center
             hover:hover-gradient
             ${isActive ? 'text-icon-text-primary dark:text-icon-text-primary after:scale-x-100 hover-gradient' : ''}`}
@@ -485,7 +505,7 @@ const Navbar: React.FC = () => {
             <span>{translatedName}</span>
             <ChevronDown className="w-3.5 h-3.5 flex-shrink-0 opacity-60 transition-transform duration-200 group-hover:rotate-180" />
           </Link>
-          {renderDropdown(item)}
+          <div id={dropdownId}>{renderDropdown(item)}</div>
         </div>
       );
     }
@@ -497,7 +517,7 @@ const Navbar: React.FC = () => {
       >
         {item.href === "/discord-bot" && (
             <div
-              className="pointer-events-none absolute left-1/2 top-full z-[60] hidden -translate-x-1/2 opacity-0 translate-y-2 transition-all duration-300 ease-out group-hover/discord:opacity-100 group-hover/discord:translate-y-0 md:block"
+              className="pointer-events-none absolute left-1/2 top-full z-[60] hidden -translate-x-1/2 opacity-0 translate-y-2 transition-all duration-300 ease-out group-hover/discord:opacity-100 group-hover/discord:translate-y-0 lg:block"
               aria-hidden
             >
               <div className="origin-top animate-[wumpus-wave_2.2s_ease-in-out_infinite]">
@@ -516,7 +536,8 @@ const Navbar: React.FC = () => {
         )}
         <Link
           href={item.href}
-          className={`px-4 py-6 text-sm font-medium relative text-gray-700 dark:text-slate-200 hover:text-icon-text-primary dark:hover:text-icon-text-primary transition-colors flex items-center gap-1.5
+          aria-current={isActive ? "page" : undefined}
+          className={`px-3 xl:px-4 py-6 text-sm font-medium relative whitespace-nowrap text-gray-700 dark:text-slate-200 hover:text-icon-text-primary dark:hover:text-icon-text-primary transition-colors flex items-center gap-1.5
         after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-button-bg dark:after:bg-button-bg after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-center
         hover:hover-gradient
         ${isActive ? 'text-icon-text-primary dark:text-icon-text-primary after:scale-x-100 hover-gradient' : ''}`}
@@ -527,7 +548,7 @@ const Navbar: React.FC = () => {
         </Link>
       </div>
     );
-  }, [pathname, renderDropdown, getTranslatedNavName]);
+  }, [pathname, renderDropdown, getTranslatedNavName, activeDesktopDropdown]);
 
   const mobileSplitRowClass = useCallback((isActive: boolean, side: 'left' | 'right') => {
     const base = isActive
@@ -604,7 +625,7 @@ const Navbar: React.FC = () => {
                   {gamesList.map((game: any) => (
                     <Link
                       key={game.id}
-                      href={`/games?game=${game.id}&location=mumbai&plan=intel`}
+                      href={`/games/${game.id}`}
                       className="relative flex items-center justify-between p-2.5 rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden text-sm text-gray-700 dark:text-gray-200 transition-colors bg-white/70 dark:bg-black/40 hover:text-icon-text-primary"
                       onClick={closeMobileMenu}
                       aria-label={`${game.name} game server hosting`}
@@ -867,7 +888,7 @@ const Navbar: React.FC = () => {
               <motion.button
                 type="button"
                 onClick={handleClosePopup}
-                className="w-full button-primary text-icon-text-primary px-6 py-3 rounded-lg font-semibold hover:hover-gradient border border-transparent hover:border-secondary transition-all duration-300"
+                className="w-full button-primary text-button-primary px-6 py-3 rounded-lg font-semibold hover:hover-gradient border border-transparent hover:border-secondary transition-all duration-300"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{
@@ -932,41 +953,39 @@ const Navbar: React.FC = () => {
       )}
 
 
-      <nav className={`fixed -mt-1 left-0 right-0 z-50 overflow-visible bg-white/90 dark:bg-[#10121b]/20 backdrop-blur-xs border-b border-gray-200/60 dark:border-[#272a32]/10 transition-all duration-300 ${isScrolled ? 'top-0' : (showBanner ? 'top-[52px]' : 'top-0')}`}>
-        <div className="px-4 sm:px-0 max-w-7xl mx-auto">
+      <nav aria-label="Primary" className={`fixed -mt-1 left-0 right-0 z-50 overflow-visible bg-white/90 dark:bg-[#10121b]/20 backdrop-blur-xs border-b border-gray-200/60 dark:border-[#272a32]/10 transition-all duration-300 ${isScrolled ? 'top-0' : (showBanner ? 'top-[52px]' : 'top-0')}`}>
+        <div className="px-4 lg:px-6 max-w-7xl mx-auto">
           <div className="flex items-center">
 
-            <div className="flex-shrink-0 flex items-center mr-6">
+            <div className="flex-shrink-0 flex items-center mr-4 xl:mr-6">
               <Link
                 href="/"
                 className="flex items-center space-x-3"
-                aria-label="Go to homepage"
+                aria-label="WarNodes Home"
                 prefetch={true}
               >
                 <Image
                   src={navbarLogoSrc}
                   alt={`${heroSettings.navbar.brandName}${heroSettings.navbar.brandAccent}`}
-                  className="h-8 sm:h-10 md:h-12 w-auto object-contain"
+                  className="h-8 sm:h-10 lg:h-11 w-auto object-contain"
                   style={{ width: "auto" }}
-                  width={160}
-                  height={48}
-                  priority
-                  unoptimized
-                  sizes="(max-width: 640px) 128px, 160px"
+                  width={44}
+                  height={44}
+                  loading="eager"
                 />
-                <span className="text-base sm:text-lg md:text-xl font-bold text-gray-900 dark:text-white orbitron-font">
+                <span className="text-base sm:text-lg lg:text-xl font-bold text-gray-900 dark:text-white orbitron-font">
                   {heroSettings.navbar.brandName}<span className="icon-text-primary">{heroSettings.navbar.brandAccent}</span>
                 </span>
               </Link>
             </div>
 
 
-            <div className="hidden md:flex md:items-center overflow-visible gap-0.5">
+            <div className="hidden lg:flex lg:items-center overflow-visible gap-0.5">
               {config.mainNavigation.map((item) => renderNavigationItem(item))}
             </div>
 
 
-            <div className="hidden md:flex md:items-center md:space-x-4 ml-auto overflow-visible">
+            <div className="hidden lg:flex lg:items-center lg:space-x-3 xl:space-x-4 ml-auto overflow-visible">
               <ThemeToggle />
 
               <div className="relative">
@@ -974,7 +993,7 @@ const Navbar: React.FC = () => {
                   href={config.clientSpace.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:flex items-center space-x-2 button-primary text-button-primary border border-transparent px-3 sm:px-4 py-2 rounded-lg orbitron-font text-xs sm:text-sm font-medium transition-all duration-300 hover:bg-[var(--hover-gradient)] hover:text-[var(--icon-text-primary)] hover:border-[var(--border-secondary)]"
+                  className="hidden sm:flex items-center space-x-2 button-primary text-button-primary border border-transparent px-3 sm:px-4 py-2 rounded-lg orbitron-font text-xs sm:text-sm font-medium transition-all duration-300 whitespace-nowrap hover:bg-[var(--hover-gradient)] hover:text-[var(--icon-text-primary)] hover:border-[var(--border-secondary)]"
                 >
                   {config.clientSpace.icon && getIcon(config.clientSpace.icon) && React.createElement(getIcon(config.clientSpace.icon), { className: "w-4 h-4" })}
                   <span>{t('navbar.clientSpace')}</span>
@@ -1000,7 +1019,7 @@ const Navbar: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center py-2 md:hidden ml-auto">
+            <div className="flex items-center py-2 lg:hidden ml-auto">
               <button
                 type="button"
                 className="inline-flex items-center justify-center p-2 rounded-md text-icon-primary hover:text-icon-text-primary transition-colors relative"
@@ -1033,7 +1052,7 @@ const Navbar: React.FC = () => {
           {isMobileMenuOpen && (
               <motion.div
               id="mobile-menu"
-              className="md:hidden bg-white dark:bg-[#10121b] border-t border-gray-200 dark:border-gray-700 overflow-hidden"
+              className="lg:hidden bg-white dark:bg-[#10121b] border-t border-gray-200 dark:border-gray-700 overflow-hidden"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}

@@ -6,7 +6,6 @@ import { LayoutWrapper } from "./components/layout-wrapper";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import CookieConsent from "./components/CookieConsent";
 import ChristmasSnowfall from "./components/ChristmasSnowfall";
-import { Analytics } from "@vercel/analytics/next"
 import { siteMetadata } from "./lib/site-metadata"
 import { serviceListSchema } from "./lib/seo"
 
@@ -150,8 +149,6 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="WarNodes" />
-        <meta name="crawl-delay" content="10" />
-        <meta name="revisit-after" content="7 days" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -164,6 +161,7 @@ export default function RootLayout({
                   "url": siteMetadata.url,
                   "name": siteMetadata.name,
                   "description": siteMetadata.description,
+                  "inLanguage": "en",
                   "publisher": { "@id": `${siteMetadata.url}/#organization` },
                 },
                 {
@@ -171,22 +169,74 @@ export default function RootLayout({
                   "@id": `${siteMetadata.url}/#organization`,
                   "name": siteMetadata.name,
                   "url": siteMetadata.url,
-                  "logo": siteMetadata.logoUrl,
+                  "logo": {
+                    "@type": "ImageObject",
+                    "url": siteMetadata.logoUrl,
+                    "width": 1080,
+                    "height": 1080,
+                  },
+                  "image": siteMetadata.logoUrl,
                   "description": siteMetadata.description,
-                  "areaServed": "IN",
+                  "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Washim",
+                    "addressRegion": "Maharashtra",
+                    "postalCode": "444405",
+                    "addressCountry": "IN",
+                  },
+                  "areaServed": [
+                    { "@type": "Country", "name": "India" },
+                    { "@type": "Country", "name": "Singapore" },
+                    { "@type": "Country", "name": "Germany" },
+                    { "@type": "Country", "name": "United Arab Emirates" },
+                    { "@type": "Country", "name": "United States" },
+                  ],
+                  "founder": {
+                    "@type": "Person",
+                    "@id": `${siteMetadata.url}/team#raj-rathod`,
+                    "name": "Raj Rathod",
+                    "jobTitle": "Founder & Technical Lead",
+                  },
+                  "employee": [
+                    {
+                      "@type": "Person",
+                      "@id": `${siteMetadata.url}/team#raj-rathod`,
+                      "name": "Raj Rathod",
+                      "jobTitle": "Founder & Technical Lead",
+                    },
+                    {
+                      "@type": "Person",
+                      "@id": `${siteMetadata.url}/team#shubh-gupta`,
+                      "name": "Shubh Gupta",
+                      "jobTitle": "Chief Executive Officer (CEO) & Finance Manager",
+                    },
+                    {
+                      "@type": "Person",
+                      "@id": `${siteMetadata.url}/team#sarthak-tiwari`,
+                      "name": "Sarthak Tiwari",
+                      "jobTitle": "Community Manager, Marketing Lead & Administrator",
+                    },
+                  ],
                   "sameAs": [
                     "https://dcd.gg/warnode",
                     "https://www.youtube.com/@war-node",
                     "https://www.instagram.com/war_nodes",
                   ],
-                  "contactPoint": {
-                    "@type": "ContactPoint",
-                    "contactType": "customer service",
-                    "availableLanguage": "English",
-                    "url": `${siteMetadata.url}/contact`,
-                  },
-                  "termsOfService": `${siteMetadata.url}/terms`,
-                  "privacyPolicy": `${siteMetadata.url}/policy`,
+                  "contactPoint": [
+                    {
+                      "@type": "ContactPoint",
+                      "contactType": "customer service",
+                      "availableLanguage": "English",
+                      "url": `${siteMetadata.url}/contact`,
+                    },
+                    {
+                      "@type": "ContactPoint",
+                      "contactType": "technical support",
+                      "availableLanguage": "English",
+                      "url": "https://portal.warnode.cloud/tickets/create",
+                    },
+                  ],
+                  "publishingPrinciples": `${siteMetadata.url}/policy`,
                 },
                 {
                   "@type": "ItemList",
@@ -209,10 +259,15 @@ export default function RootLayout({
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <LanguageProvider>
+            <a
+              href="#main-content"
+              className="skip-link focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+            >
+              Skip to main content
+            </a>
             <ChristmasSnowfall />
             <LayoutWrapper>
               {children}
-              <Analytics />
             </LayoutWrapper>
             <CookieConsent />
           </LanguageProvider>

@@ -77,7 +77,7 @@ export default function DiscordPricingSection() {
 
       <motion.div className="relative z-10 mx-auto mt-16 max-w-7xl">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="mb-8 text-left"
@@ -87,7 +87,7 @@ export default function DiscordPricingSection() {
               <motion.div className="card-primary mb-4 inline-flex items-center gap-2 rounded-tl-2xl rounded-br-2xl border border-secondary px-4 py-2">
                 <span className="icon-text-primary text-sm">{t("discord.badge")}</span>
               </motion.div>
-              <h2 className="orbitron-font mb-4 text-4xl font-bold text-gray-900 dark:text-white">
+              <h1 className="orbitron-font mb-4 text-4xl font-bold text-gray-900 dark:text-white">
                 {t("discord.title").split(" ").slice(0, -1).join(" ")}{" "}
                 <span className="icon-text-primary relative inline-block">
                   {t("discord.title").split(" ").slice(-1)[0]}
@@ -95,7 +95,7 @@ export default function DiscordPricingSection() {
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 1418 125"
                     className="absolute left-0 w-full text-icon-text-primary top-full -mt-1 pointer-events-none"
-                    initial={{ opacity: 0, pathLength: 0 }}
+                    initial={false}
                     animate={{ opacity: 1, pathLength: 1 }}
                     transition={{ duration: 1, delay: 0.5 }}
                   >
@@ -105,7 +105,7 @@ export default function DiscordPricingSection() {
                     />
                   </motion.svg>
                 </span>
-              </h2>
+              </h1>
               <p className="max-w-3xl text-md text-gray-600 dark:text-gray-300">{t("discord.description")}</p>
             </motion.div>
             <CurrencySelector

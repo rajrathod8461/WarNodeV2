@@ -1,7 +1,7 @@
 {
   "navbar": {
-    "logo": "/meta/Logo.png",
-    "logoVersion": "warnodes-1",
+    "logo": "/meta/logo-nav.webp",
+    "logoVersion": "warnodes-2",
     "brandName": "War",
     "brandAccent": "Nodes"
   },

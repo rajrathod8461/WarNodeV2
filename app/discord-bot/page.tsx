@@ -5,6 +5,7 @@ import Footer from "../components/Footer"
 import Navbar from "../components/Navbar";
 import LocationsSection from '../components/LocationsSection';
 import DatabaseUpsellBanner from '../components/DatabaseUpsellBanner';
+import ServiceOverviewSection from '../components/seo/ServiceOverviewSection';
 
 export default function DiscordPage() {
   return (
@@ -16,6 +17,7 @@ export default function DiscordPage() {
         <DatabaseUpsellBanner />
         <FeaturesSection />
         <LocationsSection />
+        <ServiceOverviewSection pageKey="discordBot" />
       </main>
       <Footer />
     </div>

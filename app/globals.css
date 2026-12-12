@@ -11,7 +11,7 @@
     transform: translateX(0);
   }
   100% {
-    transform: translateX(-25%);
+    transform: translateX(-50%);
   }
 }
 
@@ -158,18 +158,18 @@
   --background: rgba(255, 255, 255, 1);
   --foreground: rgba(37, 37, 37, 1);
 
-  /* Primary Colors - Soft Blue (Default) */
-  --icon-primary: rgba(59, 130, 246, 1);
+  /* Primary Colors - Accessible Blue (WCAG AA >= 4.5:1 on white) */
+  --icon-primary: rgba(37, 99, 235, 1);
   --color-primary: rgba(52, 52, 52, 1);
   --color-secondary: rgba(247, 247, 247, 1);
-  --button-primary: rgba(59, 130, 246, 1);
+  --button-primary: rgba(37, 99, 235, 1);
   --text-button-primary: rgba(255, 255, 255, 1);
   --card-primary: rgba(255, 255, 255, 1);
   --text-card-primary: rgba(37, 37, 37, 1);
   --border-primary: rgba(179, 179, 179, 0.486);
-  --border-secondary: rgba(59, 130, 246, 0.205);
-  --text-secondary: rgba(59, 130, 246, 1);
-  --icon-text-primary: rgba(59, 130, 246, 1);
+  --border-secondary: rgba(37, 99, 235, 0.25);
+  --text-secondary: rgba(37, 99, 235, 1);
+  --icon-text-primary: rgba(37, 99, 235, 1);
   --hover-gradient: radial-gradient(50% 50% at 50% 100%, rgba(59, 130, 246, 0.288) 0%, transparent 100%);
 
   /* Globe Configuration - Light Mode */
@@ -188,18 +188,18 @@
   --background: rgba(37, 37, 37, 1);
   --foreground: rgba(251, 251, 251, 1);
 
-  /* Primary Colors - Dark Mode Soft Blue */
-  --icon-primary: rgba(59, 130, 246, 1);
+  /* Primary Colors - Dark Mode Accessible Blue (WCAG AA >= 4.5:1) */
+  --icon-primary: rgba(96, 165, 250, 1);
   --color-primary: rgba(235, 235, 235, 1);
   --color-secondary: rgba(69, 69, 69, 1);
-  --button-primary: rgba(59, 130, 246, 1);
-  --text-button-primary: rgba(251, 251, 251, 1);
+  --button-primary: rgba(37, 99, 235, 1);
+  --text-button-primary: rgba(255, 255, 255, 1);
   --card-primary: rgba(59, 130, 246, 0.301);
   --text-card-primary: rgba(251, 251, 251, 1);
   --border-primary: rgba(68, 68, 68, 0.486);
   --border-secondary: rgba(59, 130, 246, 0.308);
-  --text-secondary: rgba(59, 130, 246, 1);
-  --icon-text-primary: rgba(59, 130, 246, 1);
+  --text-secondary: rgba(96, 165, 250, 1);
+  --icon-text-primary: rgba(96, 165, 250, 1);
   --hover-gradient: radial-gradient(50% 50% at 50% 100%, rgba(59, 130, 246, 0.25) 0%, transparent 100%);
 
   /* Globe Configuration - Dark Mode */

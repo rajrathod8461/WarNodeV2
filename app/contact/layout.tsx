@@ -1,13 +1,16 @@
 import type { ReactNode } from "react"
-import PageSeoContent from "../components/seo/PageSeoContent"
-import { buildPageMetadata, pageSeo } from "../lib/seo"
+import { buildBreadcrumbSchema, buildPageMetadata, pageSeo } from "../lib/seo"
 
 export const metadata = buildPageMetadata(pageSeo.contact)
 
 export default function ContactLayout({ children }: { children: ReactNode }) {
+  const schema = buildBreadcrumbSchema([{ name: "Contact Us", path: "/contact" }])
   return (
     <>
-      <PageSeoContent pageKey="contact" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       {children}
     </>
   )

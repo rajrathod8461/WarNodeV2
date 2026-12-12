@@ -107,17 +107,17 @@ export default function CookieConsent() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", damping: 20, stiffness: 300 }}
-            className="fixed bottom-6 right-6 z-50"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50"
           >
             <motion.button
               type="button"
               onClick={() => setShowPopup(true)}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
-              className="w-16 h-16 button-primary text-button-primary rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group"
+              className="w-12 h-12 sm:w-14 sm:h-14 button-primary text-button-primary rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group"
               aria-label={t('cookies.openSettings')}
             >
-              <Cookie className="w-8 h-8 group-hover:rotate-12 transition-transform duration-300" aria-hidden="true" />
+              <Cookie className="w-6 h-6 sm:w-7 sm:h-7 group-hover:rotate-12 transition-transform duration-300" aria-hidden="true" />
             </motion.button>
           </motion.div>
         )}

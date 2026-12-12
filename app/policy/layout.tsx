@@ -1,13 +1,16 @@
 import type { ReactNode } from "react"
-import PageSeoContent from "../components/seo/PageSeoContent"
-import { buildPageMetadata, pageSeo } from "../lib/seo"
+import { buildBreadcrumbSchema, buildPageMetadata, pageSeo } from "../lib/seo"
 
 export const metadata = buildPageMetadata(pageSeo.policy)
 
 export default function PolicyLayout({ children }: { children: ReactNode }) {
+  const schema = buildBreadcrumbSchema([{ name: "Privacy Policy", path: "/policy" }])
   return (
     <>
-      <PageSeoContent pageKey="policy" as="h2" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       {children}
     </>
   )

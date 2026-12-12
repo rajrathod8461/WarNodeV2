@@ -3,8 +3,8 @@
 import type React from "react"
 
 import { motion } from "framer-motion"
-import { useState, useEffect, useRef } from "react"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 import Image from "next/image"
 import {
   Shield,
@@ -136,34 +136,46 @@ function GamePlanOrderButton({
   )
 }
 
-export default function GameServerList() {
+export interface GameServerListProps {
+  initialGame?: string
+  initialLocation?: string
+  initialPlan?: string
+  usePathRouting?: boolean
+}
+
+export default function GameServerList({
+  initialGame,
+  initialLocation,
+  initialPlan,
+  usePathRouting = false,
+}: GameServerListProps = {}) {
   const router = useRouter()
-  const searchParams = useSearchParams()
   const { selectedCurrency, setSelectedCurrency, convertPrice } = useCurrency()
   const { t } = useLanguage()
-  const requestedGame = searchParams.get("game")
-  const requestedLocation = searchParams.get("location")
-  const requestedPlan = searchParams.get("plan")
 
-  const selectedGame =
-    requestedGame && config.games.some((g: Game) => g.id === requestedGame)
-      ? requestedGame
+  const validInitialGame =
+    initialGame && config.games.some((g: Game) => g.id === initialGame)
+      ? initialGame
       : config.games[0]?.id || "minecraft"
+
+  const validInitialLocation =
+    initialLocation && config.locations.some((l) => l.id === initialLocation)
+      ? initialLocation
+      : config.locations[0]?.id || "mumbai"
+
+  const validInitialPlan =
+    initialPlan && PLAN_TYPE_IDS.includes(initialPlan)
+      ? initialPlan
+      : PLAN_TYPE_IDS[0] || "intel"
+
+  const [selectedGame, setSelectedGame] = useState(validInitialGame)
+  const [rawLocation, setRawLocation] = useState(validInitialLocation)
+  const [rawPlan, setRawPlan] = useState(validInitialPlan)
 
   const gameIsHytale = config.games.find((g) => g.id === selectedGame)?.id === "hytale"
 
-  const rawLocation =
-    requestedLocation && config.locations.some((l) => l.id === requestedLocation)
-      ? requestedLocation
-      : config.locations[0]?.id || "mumbai"
-
-  const rawPlan =
-    requestedPlan && PLAN_TYPE_IDS.includes(requestedPlan)
-      ? requestedPlan
-      : PLAN_TYPE_IDS[0] || "intel"
-
   let selectedPlanType = rawPlan
-  let selectedLocation = rawLocation
+  const selectedLocation = rawLocation
 
   if (!gameIsHytale) {
     const locationConfig = config.locations.find((loc) => loc.id === rawLocation)
@@ -180,6 +192,20 @@ export default function GameServerList() {
   const isHytaleLayout = currentGame?.id === "hytale"
 
   const updateRoute = (nextGame: string, nextLoc: string, nextPlan: string) => {
+    setSelectedGame(nextGame)
+    setRawLocation(nextLoc)
+    setRawPlan(nextPlan)
+    if (usePathRouting) {
+      if (nextGame !== selectedGame) {
+        router.push(`/games/${nextGame}`, { scroll: false })
+        return
+      }
+      const params = new URLSearchParams()
+      params.set("location", nextLoc)
+      params.set("plan", nextPlan)
+      router.replace(`/games/${nextGame}?${params.toString()}`, { scroll: false })
+      return
+    }
     const params = new URLSearchParams()
     params.set("game", nextGame)
     params.set("location", nextLoc)
@@ -240,7 +266,7 @@ export default function GameServerList() {
 
       <div className="relative z-10 mt-16 max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
@@ -251,10 +277,10 @@ export default function GameServerList() {
               <div className="inline-flex items-left gap-2 bg-[var(--accent-color)]/10 px-4 py-2 rounded-tl-xl rounded-br-xl mb-4">
                 <span className="text-[var(--accent-color)] text-sm">{t('gameServerList.badge')}</span>
               </div>
-              <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 orbitron-font">
+              <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 orbitron-font">
                 {t('gameServerList.title').split(' ').slice(0, -2).join(' ')}{' '}
                 <span className="text-[var(--accent-color)]">{t('gameServerList.title').split(' ').slice(-2).join(' ')}</span>
-              </h2>
+              </h1>
               <p className="hidden sm:block text-md text-gray-600 max-w-3xl dark:text-gray-300">
                 {t('gameServerList.description')}
               </p>
@@ -268,7 +294,7 @@ export default function GameServerList() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mb-4"
@@ -276,7 +302,7 @@ export default function GameServerList() {
           <div className="flex flex-col lg:flex-row gap-6 justify-left items-left">
             {!isHytaleLayout && (
               <div className="flex flex-col items-left">
-                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">{t('gameServerList.step1')}</h3>
+                <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">{t('gameServerList.step1')}</h2>
                 <div className="flex flex-wrap gap-2">
                   {config.planTypes.map((type) => {
                     const isSelected = selectedPlanType === type.id

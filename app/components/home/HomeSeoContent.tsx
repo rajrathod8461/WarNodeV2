@@ -7,7 +7,7 @@ const DISCORD_URL = "https://dcd.gg/warnode"
 export default function HomeSeoContent() {
   return (
     <section className="sr-only" aria-label="WarNodes hosting overview">
-      <h1>{siteMetadata.title}</h1>
+      <h2>{siteMetadata.title}</h2>
 
       <p>
         WarNodes delivers India&apos;s smoothest hosting experience for developers, businesses and

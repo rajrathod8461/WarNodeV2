@@ -10,37 +10,37 @@
       "dropdownItems": [
         {
           "name": "Minecraft Hosting",
-          "href": "/games?game=minecraft&location=mumbai&plan=intel",
+          "href": "/games/minecraft",
           "description": "Paper, Forge & Purpur with 1-click modpacks",
           "icon": "Gamepad2"
         },
         {
           "name": "Counter-Strike 2",
-          "href": "/games?game=cs2",
+          "href": "/games/cs2",
           "description": "Sub-Tick 128-tick optimized CS2 servers",
           "icon": "Gamepad2"
         },
         {
           "name": "Rust Hosting",
-          "href": "/games?game=rust",
+          "href": "/games/rust",
           "description": "Automated wipes, Oxide/uMod mods & high FPS",
           "icon": "Gamepad2"
         },
         {
           "name": "Palworld Hosting",
-          "href": "/games?game=palworld",
+          "href": "/games/palworld",
           "description": "Multiplayer servers with automated world saves",
           "icon": "Gamepad2"
         },
         {
           "name": "FiveM Hosting",
-          "href": "/games?game=fivem",
+          "href": "/games/fivem",
           "description": "GTA V roleplay servers with pre-installed txAdmin",
           "icon": "Gamepad2"
         },
         {
           "name": "Hytale Hosting",
-          "href": "/games?game=hytale",
+          "href": "/games/hytale",
           "description": "Dedicated Hytale adventure servers with instant setup",
           "icon": "Gamepad2"
         }
@@ -141,7 +141,7 @@
     },
     {
       "name": "Instagram",
-      "href": "https://www.instagram.com/war_nodes?igsh=dmx6OWJlanJiNjU5",
+      "href": "https://www.instagram.com/war_nodes",
       "icon": "instagram"
     }
   ],

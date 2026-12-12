@@ -4,6 +4,7 @@ import FeaturesSection from "../components/FeaturesSection"
 import Footer from "../components/Footer"
 import Navbar from "../components/Navbar";
 import LocationsSection from '../components/LocationsSection';
+import ServiceOverviewSection from '../components/seo/ServiceOverviewSection';
 
 export default function DatabaseHostingPage() {
   return (
@@ -14,6 +15,7 @@ export default function DatabaseHostingPage() {
         <DatabaseStack />
         <FeaturesSection />
         <LocationsSection />
+        <ServiceOverviewSection pageKey="databaseHosting" />
       </main>
       <Footer />
     </div>

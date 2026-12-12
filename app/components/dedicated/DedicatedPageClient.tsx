@@ -1,14 +1,13 @@
 "use client"
 
-import { lazy, Suspense } from "react"
 import Navbar from "../Navbar"
 import VDSPricingSection from "./VDSPricingSection"
-
-const OSSelectionSection = lazy(() => import("../vps/OSSelectionSection"))
-const FeaturesSection = lazy(() => import("../FeaturesSection"))
-const FAQSection = lazy(() => import("../FAQSection"))
-const PanelShowcase = lazy(() => import("../PanelShowcase"))
-const Footer = lazy(() => import("../Footer"))
+import OSSelectionSection from "../vps/OSSelectionSection"
+import FeaturesSection from "../FeaturesSection"
+import FAQSection from "../FAQSection"
+import PanelShowcase from "../PanelShowcase"
+import ServiceOverviewSection from "../seo/ServiceOverviewSection"
+import Footer from "../Footer"
 
 export default function DedicatedPageClient() {
   return (
@@ -16,27 +15,13 @@ export default function DedicatedPageClient() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <VDSPricingSection />
-
-        <Suspense fallback={null}>
-          <OSSelectionSection />
-        </Suspense>
-
-        <Suspense fallback={null}>
-          <FeaturesSection />
-        </Suspense>
-
-        <Suspense fallback={null}>
-          <FAQSection />
-        </Suspense>
-
-        <Suspense fallback={null}>
-          <PanelShowcase />
-        </Suspense>
+        <OSSelectionSection />
+        <FeaturesSection />
+        <FAQSection />
+        <PanelShowcase />
+        <ServiceOverviewSection pageKey="dedicated" />
       </main>
-
-      <Suspense fallback={null}>
-        <Footer />
-      </Suspense>
+      <Footer />
     </div>
   )
 }
