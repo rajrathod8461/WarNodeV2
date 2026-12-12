@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
       { source: "/minecraft", destination: "/games/minecraft", permanent: true },
       { source: "/minecraft-hosting", destination: "/games/minecraft", permanent: true },
       { source: "/hytale", destination: "/games/hytale", permanent: true },
+      { source: "/infrastructure", destination: "/locations", permanent: true },
       { source: "/updates", destination: "https://updates.warnode.cloud", permanent: false },
       { source: "/announcements", destination: "https://updates.warnode.cloud", permanent: false },
     ]

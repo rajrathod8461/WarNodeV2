@@ -19,7 +19,6 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/web-hosting", priority: 0.9, changeFrequency: "weekly" },
   { path: "/discord-bot", priority: 0.9, changeFrequency: "weekly" },
   { path: "/ddos", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/infrastructure", priority: 0.7, changeFrequency: "monthly" },
   { path: "/locations", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
   { path: "/team", priority: 0.6, changeFrequency: "monthly" },

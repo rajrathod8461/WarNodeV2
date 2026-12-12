@@ -126,13 +126,6 @@ export const pageSeo = {
     body: "WarNodes operates active low-latency server infrastructure across seven global locations in India (Mumbai 5–20ms, Delhi 10–25ms, Hyderabad 15–30ms), Asia-Pacific (Singapore 35–55ms), the Middle East (Dubai 40–70ms), Europe (Frankfurt 120–160ms), and North America (Washington DC 180–220ms), with Kolkata launching soon. Multi-homed BGP peering with tier-1 carriers and major Indian ISPs ensures predictable packet delivery and consistent routing for game communities, SaaS APIs, and latency-sensitive workloads worldwide.",
     path: "/locations",
   },
-  infrastructure: {
-    title: "Cloud Infrastructure & Bare-Metal Hardware",
-    description:
-      "Explore bare-metal compute specs including AMD EPYC and Intel Xeon CPUs up to 4.9 GHz, Gen4 NVMe RAID storage, KVM Type-1 isolation, and live latency.",
-    body: "WarNodes builds its cloud and game hosting fabric on dedicated Intel Xeon and AMD EPYC bare-metal servers featuring up to 4.9 GHz clock speeds, enterprise ECC memory, PCIe Gen4 NVMe RAID 10 storage arrays, and KVM Type-1 hardware virtualization. Dual-homed fiber uplinks, automated OS templates, and continuous hardware telemetry across Mumbai, Delhi, Hyderabad, Singapore, Dubai, Frankfurt, and Washington DC deliver high IOPS and 99.9% uptime targets without noisy-neighbor virtualization bottlenecks.",
-    path: "/infrastructure",
-  },
   careers: {
     title: "Careers – Remote Infrastructure & Dev Roles",
     description:
@@ -213,7 +206,6 @@ export const internalServiceLinks = [
   { href: "/discord-bot", label: "Discord Bot Hosting" },
   { href: "/ddos", label: "WarShield DDoS Protection" },
   { href: "/locations", label: "Server Locations" },
-  { href: "/infrastructure", label: "Infrastructure" },
   { href: "/contact", label: "Contact Us" },
 ] as const
 

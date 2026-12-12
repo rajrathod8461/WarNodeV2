@@ -152,7 +152,6 @@ export default function Footer() {
   // 3. Network column
   const networkLinks: FooterLink[] = [
     { name: "Server Locations", href: "/locations" },
-    { name: "Infrastructure", href: "/infrastructure" },
     { name: "WarShield", href: "/ddos" },
     { name: "Network Status", href: links.status, external: true, badgeVariant: "pulse", badge: "live" },
   ]

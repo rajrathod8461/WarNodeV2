@@ -19,9 +19,8 @@
 - [Discord Bot Hosting](https://warnode.cloud/discord-bot): Always-on hosting for Discord bots
 - [WarShield DDoS Protection](https://warnode.cloud/ddos): Standalone and integrated DDoS mitigation
 
-## Infrastructure & Locations
+## Locations
 
-- [Infrastructure](https://warnode.cloud/infrastructure): Hardware, network, and WarShield DDoS architecture
 - [Server Locations](https://warnode.cloud/locations): India (Mumbai, Delhi, Hyderabad) and Global (Singapore, Dubai, Frankfurt, Washington DC)
 
 ## Company & Support
